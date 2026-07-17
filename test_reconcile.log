@@ -1,0 +1,27 @@
+Logging and reconciliation script redirected to: test_reconcile.log
+Connecting to Source AS400 (161.82.146.249)...
+Connecting to Target MSSQL (192.168.13.226)...
+👉 Mode: Dry-Run (Default). SQL statements will be generated but NOT executed.
+Detecting columns to compare...
+Comparing key column: CUSTOMER_ID
+Comparing data columns: [FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, GENDER, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, ADDRESS_LINE2, CITY, STATE, ZIP_CODE, COUNTRY, CUSTOMER_SINCE, CREDIT_SCORE, IS_ACTIVE, CREATED_DATE, LAST_UPDATED, TH_NAME, TH_LASTNAME]
+Querying source RRNs sequentially...
+Querying target RRNs sequentially...
+
+/* RECONCILIATION SCRIPT FOR TBLIBTST.CUSTOMERS -> synitidb.dbo.CUSTOMERS */
+
+/* Missing on Target: Key 406 */
+INSERT INTO synitidb.dbo.CUSTOMERS (CUSTOMER_ID, FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, GENDER, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, ADDRESS_LINE2, CITY, STATE, ZIP_CODE, COUNTRY, CUSTOMER_SINCE, CREDIT_SCORE, IS_ACTIVE, CREATED_DATE, LAST_UPDATED, TH_NAME, TH_LASTNAME) VALUES (406, 'Maria', 'Brown', '2015-07-24', 'S', 'anthony.30@hotmail.com', '0888777134', 'ExxCzhkiqZUt', 'DvwPHDSbCDoR', 'QcFMcyWYsENq', 'QTIVcVHpleYL', 'kTDNmfuQUjro', 'WqAromtWEnNd', '2008-11-27', 25, 60, '2009-09-14 00:00:00.0', '2011-04-17 00:00:00.0', '', '');
+/* Data Mismatch on key 407 (Cols: [FIRST_NAME]) */
+UPDATE synitidb.dbo.CUSTOMERS SET FIRST_NAME = 'Charles' WHERE CUSTOMER_ID = 407;
+/* Orphan on Target: Key 999999 */
+DELETE FROM synitidb.dbo.CUSTOMERS WHERE CUSTOMER_ID = 999999;
+
+==================================================
+RECONCILIATION SUMMARY FOR TBLIBTST.CUSTOMERS -> synitidb.dbo.CUSTOMERS
+==================================================
+Missing Records on Target (exist on Source): 1
+Orphan Records on Target (deleted on Source): 1
+Mismatched Columns Records (exist on both but different): 1
+Total Rows Processed: 2067
+--------------------------------------------------

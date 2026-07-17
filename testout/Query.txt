@@ -1,0 +1,5 @@
+SELECT R.ReplicationID, R.Name AS ReplicationName, R.ReplStatus, T_trg.Name AS TargetTable
+FROM DBMMReplications R
+INNER JOIN DBMMTables T_src ON R.SrcTableID = T_src.TableID
+INNER JOIN DBMMTables T_trg ON R.TrgTableID = T_trg.TableID
+WHERE T_src.Name = 'AGCNPF';

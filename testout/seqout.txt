@@ -1,0 +1,190 @@
+Loaded configurations from: db_config.json
+========================================================================
+METADATA SOURCE INITIALIZATION (Version: v1.1-RRN-PK-Col)
+------------------------------------------------------------------------
+Source Type: XML
+XML File Path: Metadata_20260710.xml
+Log File Path: seqout.txt
+========================================================================
+
+Connecting to AS400 (192.168.1.251) via JDBC...
+
+1. QUERYING ATTACHED JOURNAL RECEIVER & SEQUENCE ON AS400... (For Sequence Check)
+
+2. EXAMINING TABLES...
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Table Name                       | Current Seq     | Meta Checkpoint | Checkpoint Time     | Last Record Seq | Journal (Receiver)   | Sync Status    
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[1/162] DVSDTA.AGPLPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744762         | PAXUS(PAXUS28490)    | MATCH          
+[2/162] DVSDTA.ASRDPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744744         | PAXUS(PAXUS28490)    | MATCH          
+[3/162] DVSDTA.CCGOPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744745         | PAXUS(PAXUS28490)    | MATCH          
+[4/162] DVSDTA.BABRPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744758         | PAXUS(PAXUS28490)    | MATCH          
+[5/162] DVSDTA.BOILPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744743         | PAXUS(PAXUS28490)    | MATCH          
+[6/162] DVSDTA.CFIRPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744757         | PAXUS(PAXUS28490)    | MATCH          
+[7/162] DVSDTA.CCINPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744759         | PAXUS(PAXUS28490)    | MATCH          
+[8/162] DVSDTA.AGNTPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744746         | PAXUS(PAXUS28490)    | MATCH          
+[9/162] DVSDTA.AGCNPF            | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744766         | PAXUS(PAXUS28490)    | MATCH          
+[10/162] DVSDTA.AGSTPF           | 6744766         | 2112154570      | 2026-07-02 16:09:44 | 6744763         | PAXUS(PAXUS28490)    | MATCH          
+[11/162] DVSDTA.CHULPF           | 6744782         | 2112154570      | 2026-07-02 16:09:44 | 6744777         | PAXUS(PAXUS28490)    | MATCH          
+[12/162] DVSDTA.CLRCPF           | 6744788         | 2112154570      | 2026-07-02 16:09:44 | 6744782         | PAXUS(PAXUS28490)    | MATCH          
+[13/162] DVSDTA.CHEQPF           | 6744792         | 2112154570      | 2026-07-02 16:09:44 | 6744785         | PAXUS(PAXUS28490)    | MATCH          
+[14/162] DVSDTA.CLDMPF           | 6744792         | 2112154570      | 2026-07-02 16:09:44 | 6744788         | PAXUS(PAXUS28490)    | MATCH          
+[15/162] DVSDTA.CLRIPF           | 6744792         | 2112154297      | 2026-07-02 16:09:42 | 6744791         | PAXUS(PAXUS28490)    | MATCH          
+[16/162] DVSDTA.COINPF           | 6744808         | 2112154570      | 2026-07-02 16:09:44 | 6744796         | PAXUS(PAXUS28490)    | MATCH          
+[17/162] DVSDTA.CLAMPF           | 6744808         | 2112154296      | 2026-07-02 16:09:42 | 6744799         | PAXUS(PAXUS28490)    | MATCH          
+[18/162] DVSDTA.CPATPF           | 6744808         | 2112154570      | 2026-07-02 16:09:44 | 6744804         | PAXUS(PAXUS28490)    | MATCH          
+[19/162] DVSDTA.CPIAPF           | 6744808         | 2112154570      | 2026-07-02 16:09:44 | 6744808         | PAXUS(PAXUS28490)    | MATCH          
+[20/162] DVSDTA.CPMTPF           | 6744827         | 2112154570      | 2026-07-02 16:09:44 | 6744811         | PAXUS(PAXUS28490)    | MATCH          
+[21/162] DVSDTA.CRPMPF           | 6744827         | 2112154570      | 2026-07-02 16:09:44 | 6744816         | PAXUS(PAXUS28490)    | MATCH          
+[22/162] DVSDTA.CSGOPF           | 6744830         | 2112154570      | 2026-07-02 16:09:44 | 6744820         | PAXUS(PAXUS28490)    | MATCH          
+[23/162] DVSDTA.CSHUPF           | 6744830         | 2112154570      | 2026-07-02 16:09:44 | 6744827         | PAXUS(PAXUS28490)    | MATCH          
+[24/162] DVSDTA.CLNTPF           | 6744830         | 2112154297      | 2026-07-02 16:09:42 | 6744825         | PAXUS(PAXUS28490)    | MATCH          
+[25/162] DVSDTA.CRESPF           | 6744834         | 2112154297      | 2026-07-02 16:09:42 | 6744830         | PAXUS(PAXUS28490)    | MATCH          
+[26/162] DVSDTA.CLSPPF           | 6744841         | 2112154570      | 2026-07-02 16:09:44 | 6744834         | PAXUS(PAXUS28490)    | MATCH          
+[27/162] DVSDTA.FACMPF           | 6744845         | 2112154570      | 2026-07-02 16:09:44 | 6744841         | PAXUS(PAXUS28490)    | MATCH          
+[28/162] DVSDTA.GENLPF           | 6744850         | 2112154570      | 2026-07-02 16:09:44 | 6744845         | PAXUS(PAXUS28490)    | MATCH          
+[29/162] DVSDTA.ENDXPF           | 6744852         | 2112154570      | 2026-07-02 16:09:44 | 6744848         | PAXUS(PAXUS28490)    | MATCH          
+[30/162] DVSDTA.DMGDPF           | 6744856         | 2112154297      | 2026-07-02 16:09:42 | 6744852         | PAXUS(PAXUS28490)    | MATCH          
+[31/162] DVSDTA.GENVPF           | 6744867         | 2112154570      | 2026-07-02 16:09:44 | 6744856         | PAXUS(PAXUS28490)    | MATCH          
+[32/162] DVSDTA.GLSBPF           | 6744871         | 2112154570      | 2026-07-02 16:09:44 | 6744863         | PAXUS(PAXUS28490)    | MATCH          
+[33/162] DVSDTA.EFIRPF           | 6744871         | 2112154570      | 2026-07-02 16:09:44 | 6744860         | PAXUS(PAXUS28490)    | MATCH          
+[34/162] DVSDTA.IARRPF           | 6744874         | 2112154570      | 2026-07-02 16:09:44 | 6744867         | PAXUS(PAXUS28490)    | MATCH          
+[35/162] DVSDTA.IFIRPF           | 6744878         | 2112154570      | 2026-07-02 16:09:44 | 6744871         | PAXUS(PAXUS28490)    | MATCH          
+[36/162] DVSDTA.CMOVPF           | 6744879         | 2112154297      | 2026-07-02 16:09:42 | 6744874         | PAXUS(PAXUS28490)    | MATCH          
+[37/162] DVSDTA.INJDPF           | 6744887         | 2112154570      | 2026-07-02 16:09:44 | 6744878         | PAXUS(PAXUS28490)    | MATCH          
+[38/162] DVSDTA.IPATPF           | 6744889         | 2112154570      | 2026-07-02 16:09:44 | 6744883         | PAXUS(PAXUS28490)    | MATCH          
+[39/162] DVSDTA.ITEMPF           | 6744889         | 2112154570      | 2026-07-02 16:09:44 | 6744887         | PAXUS(PAXUS28490)    | MATCH          
+[40/162] DVSDTA.MONEPF           | 6744900         | 2112154570      | 2026-07-02 16:09:44 | 6744893         | PAXUS(PAXUS28490)    | MATCH          
+[41/162] DVSDTA.PINSPF           | 6744904         | 2112154570      | 2026-07-02 16:09:44 | 6744897         | PAXUS(PAXUS28490)    | MATCH          
+[42/162] DVSDTA.CHEXPF           | 6744904         | 2112154570      | 2026-07-02 16:09:44 | 6744900         | PAXUS(PAXUS28490)    | MATCH          
+[43/162] DVSDTA.CTRNPF           | 6744908         | 2112154623      | 2026-07-02 16:09:47 | 6744903         | PAXUS(PAXUS28490)    | MATCH          
+[44/162] DVSDTA.INTPPF           | 6744909         | 2112154570      | 2026-07-02 16:09:44 | 6744907         | PAXUS(PAXUS28490)    | MATCH          
+[45/162] DVSDTA.PREQPF           | 6744923         | 2112154570      | 2026-07-02 16:09:44 | 6744912         | PAXUS(PAXUS28490)    | MATCH          
+[46/162] DVSDTA.PPIAPF           | 6744930         | 2112154570      | 2026-07-02 16:09:44 | 6744919         | PAXUS(PAXUS28490)    | MATCH          
+[47/162] DVSDTA.PYADPF           | 6744930         | 2112154570      | 2026-07-02 16:09:44 | 6744923         | PAXUS(PAXUS28490)    | MATCH          
+[48/162] DVSDTA.LNAMPF           | 6744930         | 2112154570      | 2026-07-02 16:09:44 | 6744916         | PAXUS(PAXUS28490)    | MATCH          
+[49/162] DVSDTA.PYXDPF           | 6744931         | 2112154570      | 2026-07-02 16:09:44 | 6744927         | PAXUS(PAXUS28490)    | MATCH          
+[50/162] DVSDTA.LTRNPF           | 6744931         | 2112154570      | 2026-07-02 16:09:44 | 6744930         | PAXUS(PAXUS28490)    | MATCH          
+[51/162] DVSDTA.RBONPF           | 6744951         | 2112154570      | 2026-07-02 16:09:44 | 6744935         | PAXUS(PAXUS28490)    | MATCH          
+[52/162] DVSDTA.RCARPF           | 6744954         | 2112154570      | 2026-07-02 16:09:44 | 6744940         | PAXUS(PAXUS28490)    | MATCH          
+[53/162] DVSDTA.RARIPF           | 6744954         | 2112154570      | 2026-07-02 16:09:44 | 6744943         | PAXUS(PAXUS28490)    | MATCH          
+[54/162] DVSDTA.REETPF           | 6744954         | 2112154570      | 2026-07-02 16:09:44 | 6744947         | PAXUS(PAXUS28490)    | MATCH          
+[55/162] DVSDTA.RCGOPF           | 6744954         | 2112154570      | 2026-07-02 16:09:44 | 6744951         | PAXUS(PAXUS28490)    | MATCH          
+[56/162] DVSDTA.RFACPF           | 6744954         | 2112154570      | 2026-07-02 16:09:44 | 6744954         | PAXUS(PAXUS28490)    | MATCH          
+[57/162] DVSDTA.RIARPF           | 6744976         | 2112154570      | 2026-07-02 16:09:44 | 6744963         | PAXUS(PAXUS28490)    | MATCH          
+[58/162] DVSDTA.RHULPF           | 6744976         | 2112154570      | 2026-07-02 16:09:44 | 6744961         | PAXUS(PAXUS28490)    | MATCH          
+[59/162] DVSDTA.RIINPF           | 6744978         | 2112154570      | 2026-07-02 16:09:44 | 6744967         | PAXUS(PAXUS28490)    | MATCH          
+[60/162] DVSDTA.RINSPF           | 6744978         | 2112154570      | 2026-07-02 16:09:44 | 6744971         | PAXUS(PAXUS28490)    | MATCH          
+[61/162] DVSDTA.RINTPF           | 6744979         | 2112154570      | 2026-07-02 16:09:44 | 6744978         | PAXUS(PAXUS28490)    | MATCH          
+[62/162] DVSDTA.PTXTPF           | 6744978         | 2112154570      | 2026-07-02 16:09:44 | 6744974         | PAXUS(PAXUS28490)    | MATCH          
+[63/162] DVSDTA.RWSCPF           | 6744990         | 2112154570      | 2026-07-02 16:09:44 | 6744987         | PAXUS(PAXUS28490)    | MATCH          
+[64/162] DVSDTA.SARIPF           | 6744993         | 2112154570      | 2026-07-02 16:09:44 | 6744990         | PAXUS(PAXUS28490)    | MATCH          
+[65/162] DVSDTA.RFIRPF           | 6744995         | 2112154570      | 2026-07-02 16:09:44 | 6744993         | PAXUS(PAXUS28490)    | MATCH          
+[66/162] DVSDTA.SBOIPF           | 6745001         | 2112154570      | 2026-07-02 16:09:44 | 6744997         | PAXUS(PAXUS28490)    | MATCH          
+[67/162] DVSDTA.SBONPF           | 6745002         | 2112154570      | 2026-07-02 16:09:44 | 6745001         | PAXUS(PAXUS28490)    | MATCH          
+[68/162] DVSDTA.SCADPF           | 6745010         | 2112154570      | 2026-07-02 16:09:44 | 6745005         | PAXUS(PAXUS28490)    | MATCH          
+[69/162] DVSDTA.SCARPF           | 6745013         | 2112154570      | 2026-07-02 16:09:44 | 6745009         | PAXUS(PAXUS28490)    | MATCH          
+[70/162] DVSDTA.SCEXPF           | 6745014         | 2112154570      | 2026-07-02 16:09:44 | 6745013         | PAXUS(PAXUS28490)    | MATCH          
+[71/162] DVSDTA.SCGOPF           | 6745018         | 2112154570      | 2026-07-02 16:09:44 | 6745017         | PAXUS(PAXUS28490)    | MATCH          
+[72/162] DVSDTA.SEETPF           | 6745023         | 2112154570      | 2026-07-02 16:09:44 | 6745022         | PAXUS(PAXUS28490)    | MATCH          
+[73/162] DVSDTA.SHULPF           | 6745027         | 2112154570      | 2026-07-02 16:09:44 | 6745027         | PAXUS(PAXUS28490)    | MATCH          
+[74/162] DVSDTA.SIARPF           | 6745031         | 2112154570      | 2026-07-02 16:09:44 | 6745031         | PAXUS(PAXUS28490)    | MATCH          
+[75/162] DVSDTA.SINTPF           | 6745038         | 2112154570      | 2026-07-02 16:09:44 | 6745036         | PAXUS(PAXUS28490)    | MATCH          
+[76/162] DVSDTA.RISKPF           | 6745038         | 2112154623      | 2026-07-02 16:09:47 | 6745038         | PAXUS(PAXUS28490)    | MATCH          
+[77/162] DVSDTA.SLIAPF           | 6745046         | 2112154570      | 2026-07-02 16:09:44 | 6745042         | PAXUS(PAXUS28490)    | MATCH          
+[78/162] DVSDTA.SFIRPF           | 6745046         | 2112154297      | 2026-07-02 16:09:42 | 6745046         | PAXUS(PAXUS28490)    | MATCH          
+[79/162] DVSDTA.CLRRPF           | 6745057         | 2112154570      | 2026-07-02 16:09:44 | 6745049         | PAXUS(PAXUS28490)    | MATCH          
+[80/162] DVSDTA.SMONPF           | 6745057         | 2112154570      | 2026-07-02 16:09:44 | 6745053         | PAXUS(PAXUS28490)    | MATCH          
+[81/162] DVSDTA.RMAPPF           | 6745057         | 2112154623      | 2026-07-02 16:09:47 | 6745056         | PAXUS(PAXUS28490)    | MATCH          
+[82/162] DVSDTA.SSCAPF           | 6745069         | 2112154570      | 2026-07-02 16:09:44 | 6745061         | PAXUS(PAXUS28490)    | MATCH          
+[83/162] DVSDTA.STCKPF           | 6745069         | 2112154570      | 2026-07-02 16:09:44 | 6745065         | PAXUS(PAXUS28490)    | MATCH          
+[84/162] DVSDTA.TRTYPF           | 6745069         | 2112154570      | 2026-07-02 16:09:44 | 6745069         | PAXUS(PAXUS28490)    | MATCH          
+[85/162] DVSDTA.VACMPF           | 6745081         | 2112154570      | 2026-07-02 16:09:44 | 6745073         | PAXUS(PAXUS28490)    | MATCH          
+[86/162] DVSDTA.SPIAPF           | 6745081         | 2112154570      | 2026-07-02 16:09:44 | 6745077         | PAXUS(PAXUS28490)    | MATCH          
+[87/162] DVSDTA.WBACPF           | 6745081         | 2112154570      | 2026-07-02 16:09:44 | 6745081         | PAXUS(PAXUS28490)    | MATCH          
+[88/162] DVSDTA.WCARPF           | 6745099         | 2112154570      | 2026-07-02 16:09:44 | 6745085         | PAXUS(PAXUS28490)    | MATCH          
+[89/162] DVSDTA.WDEDPF           | 6745099         | 2112154570      | 2026-07-02 16:09:44 | 6745092         | PAXUS(PAXUS28490)    | MATCH          
+[90/162] DVSDTA.RPRMPF           | 6745099         | 2112154570      | 2026-07-02 16:09:44 | 6745088         | PAXUS(PAXUS28490)    | MATCH          
+[91/162] DVSDTA.WPINPF           | 6745099         | 2112154570      | 2026-07-02 16:09:44 | 6745099         | PAXUS(PAXUS28490)    | MATCH          
+[92/162] DVSDTA.SCTXPF           | 6745099         | 2112154297      | 2026-07-02 16:09:42 | 6745095         | PAXUS(PAXUS28490)    | MATCH          
+[93/162] DVSDTA.DESCPF           | 6745113         | 2112154570      | 2026-07-02 16:09:44 | 6745103         | PAXUS(PAXUS28490)    | MATCH          
+[94/162] DVSDTA.CLEXPF           | 6745113         | 2112154570      | 2026-07-02 16:09:44 | 6745111         | PAXUS(PAXUS28490)    | MATCH          
+[95/162] DVSDTA.TRTPPF           | 6745113         | 2112154570      | 2026-07-02 16:09:44 | 6745108         | PAXUS(PAXUS28490)    | MATCH          
+[96/162] DVSDTA.TRTBPF           | 6745128         | 2112154570      | 2026-07-02 16:09:44 | 6745118         | PAXUS(PAXUS28490)    | MATCH          
+[97/162] DVSDTA.RBNKPF           | 6745128         | 2112154570      | 2026-07-02 16:09:44 | 6745122         | PAXUS(PAXUS28490)    | MATCH          
+[98/162] DVSDTA.VATSPF           | 6745128         | 2112154623      | 2026-07-02 16:09:47 | 6745125         | PAXUS(PAXUS28490)    | MATCH          
+[99/162] DVSDTA.PREMPF           | 6745128         | 2112154570      | 2026-07-02 16:09:44 | 6745128         | PAXUS(PAXUS28490)    | MATCH          
+[100/162] DVSDTA.VATPPF          | 6745149         | 2112153707      | 2026-07-02 16:09:30 | 6745134         | PAXUS(PAXUS28490)    | MATCH          
+[101/162] DVSDTA.CLBAPF          | 6745151         | 2112153707      | 2026-07-02 16:09:30 | 6745140         | PAXUS(PAXUS28490)    | MATCH          
+[102/162] DVSDTA.CLXDPF          | 6745157         | 2112154570      | 2026-07-02 16:09:44 | 6745148         | PAXUS(PAXUS28490)    | MATCH          
+[103/162] DVSDTA.SWSCPF          | 6745162         | 2112153707      | 2026-07-02 16:09:30 | 6745158         | PAXUS(PAXUS28490)    | MATCH          
+[104/162] DVSDTA.GENPPF          | 6745162         | 2112154570      | 2026-07-02 16:09:44 | 6745154         | PAXUS(PAXUS28490)    | MATCH          
+[105/162] DVSDTA.ZADDPF          | 6745163         | 2112153707      | 2026-07-02 16:09:30 | 6745162         | PAXUS(PAXUS28490)    | MATCH          
+[106/162] DVSDTA.SARRPF          | 6745172         | 2112153707      | 2026-07-02 16:09:30 | 6745167         | PAXUS(PAXUS28490)    | MATCH          
+[107/162] DVSDTA.ENDNPF          | 6745172         | 2112154570      | 2026-07-02 16:09:44 | 6745170         | PAXUS(PAXUS28490)    | MATCH          
+[108/162] DVSDTA.AGPLPF          | 6745180         | 2112135272      | 2026-07-02 16:07:27 | 6745177         | PAXUS(PAXUS28490)    | MATCH          
+[109/162] DVSDTA.RBNKPF          | 6745180         | 2112135272      | 2026-07-02 16:07:27 | 6745180         | PAXUS(PAXUS28490)    | MATCH          
+[110/162] DVSDTA.BATCPF          | 6745188         | 2112153707      | 2026-07-02 16:09:30 | 6745183         | PAXUS(PAXUS28490)    | MATCH          
+[111/162] DVSDTA.BABRPF          | 6745191         | 2112135272      | 2026-07-02 16:07:27 | 6745187         | PAXUS(PAXUS28490)    | MATCH          
+[112/162] DVSDTA.AGCNPF          | 6745192         | 2112140963      | 2026-07-02 16:07:42 | 6745191         | PAXUS(PAXUS28490)    | MATCH          
+[113/162] DVSDTA.CHEQPF          | 6745200         | 2112135272      | 2026-07-02 16:07:27 | 6745197         | PAXUS(PAXUS28490)    | MATCH          
+[114/162] DVSDTA.SMCPPF          | 6745200         | 2112154623      | 2026-07-02 16:09:47 | 6745200         | PAXUS(PAXUS28490)    | MATCH          
+[115/162] DVSDTA.CLAMPF          | 6745205         | 2112135213      | 2026-07-02 16:07:27 | 6745203         | PAXUS(PAXUS28490)    | MATCH          
+[116/162] DVSDTA.CLXDPF          | 6745212         | 2112135183      | 2026-07-02 16:07:26 | 6745212         | PAXUS(PAXUS28490)    | MATCH          
+[117/162] DVSDTA.RPMTPF          | 6745212         | 2112154623      | 2026-07-02 16:09:47 | 6745210         | PAXUS(PAXUS28490)    | MATCH          
+[118/162] DVSDTA.CPIAPF          | 6745217         | 2112135197      | 2026-07-02 16:07:26 | 6745216         | PAXUS(PAXUS28490)    | MATCH          
+[119/162] DVSDTA.CPMTPF          | 6745224         | 2112135032      | 2026-07-02 16:07:26 | 6745220         | PAXUS(PAXUS28490)    | MATCH          
+[120/162] DVSDTA.CLNTPF          | 6745224         | 2112135197      | 2026-07-02 16:07:26 | 6745223         | PAXUS(PAXUS28490)    | MATCH          
+[121/162] DVSDTA.DESCPF          | 6745232         | 2112135201      | 2026-07-02 16:07:26 | 6745228         | PAXUS(PAXUS28490)    | MATCH          
+[122/162] DVSDTA.ITEMPF          | 6745232         | 2112135146      | 2026-07-02 16:07:26 | 6745232         | PAXUS(PAXUS28490)    | MATCH          
+[123/162] DVSDTA.CMOVPF          | 6745236         | 2112135159      | 2026-07-02 16:07:26 | 6745235         | PAXUS(PAXUS28490)    | MATCH          
+[124/162] DVSDTA.CWSCPF          | 6745247         | 2112153707      | 2026-07-02 16:09:30 | 6745240         | PAXUS(PAXUS28490)    | MATCH          
+[125/162] DVSDTA.TRTBPF          | 6745250         | 2112135164      | 2026-07-02 16:07:26 | 6745244         | PAXUS(PAXUS28490)    | MATCH          
+[126/162] DVSDTA.RTRNPF          | 6745250         | 2112153707      | 2026-07-02 16:09:30 | 6745247         | PAXUS(PAXUS28490)    | MATCH          
+[127/162] DVSDTA.CHEXPF          | 6745254         | 2112135217      | 2026-07-02 16:07:27 | 6745250         | PAXUS(PAXUS28490)    | MATCH          
+[128/162] DVSDTA.TRTPPF          | 6745262         | 2112135164      | 2026-07-02 16:07:26 | 6745254         | PAXUS(PAXUS28490)    | MATCH          
+[129/162] DVSDTA.WTAXPF          | 6745262         | 2112153707      | 2026-07-02 16:09:30 | 6745258         | PAXUS(PAXUS28490)    | MATCH          
+[130/162] DVSDTA.TRTYPF          | 6745263         | 2112135146      | 2026-07-02 16:07:26 | 6745262         | PAXUS(PAXUS28490)    | MATCH          
+[131/162] DVSDTA.VATPPF          | 6745272         | 2112135146      | 2026-07-02 16:07:26 | 6745266         | PAXUS(PAXUS28490)    | MATCH          
+[132/162] DVSDTA.CLBAPF          | 6745275         | 2112135146      | 2026-07-02 16:07:26 | 6745272         | PAXUS(PAXUS28490)    | MATCH          
+[133/162] DVSDTA.CTRNPF          | 6745275         | 2112135146      | 2026-07-02 16:07:26 | 6745275         | PAXUS(PAXUS28490)    | MATCH          
+[134/162] DVSDTA.VATHPF          | 6745285         | 2112135146      | 2026-07-02 16:07:26 | 6745279         | PAXUS(PAXUS28490)    | MATCH          
+[135/162] DVSDTA.AGMEPF          | 6745287         | 2112153707      | 2026-07-02 16:09:30 | 6745283         | PAXUS(PAXUS28490)    | MATCH          
+[136/162] DVSDTA.AGOAPF          | 6745287         | 2112153707      | 2026-07-02 16:09:30 | 6745287         | PAXUS(PAXUS28490)    | MATCH          
+[137/162] DVSDTA.ENRLPF          | 6745302         | 2112153703      | 2026-07-02 16:09:30 | 6745291         | PAXUS(PAXUS28490)    | MATCH          
+[138/162] DVSDTA.LETCPF          | 6745305         | 2112153707      | 2026-07-02 16:09:30 | 6745295         | PAXUS(PAXUS28490)    | MATCH          
+[139/162] DVSDTA.VATSPF          | 6745309         | 2112135146      | 2026-07-02 16:07:26 | 6745305         | PAXUS(PAXUS28490)    | MATCH          
+[140/162] DVSDTA.CHDRPF          | 6745305         | 2112154623      | 2026-07-02 16:09:47 | 6745298         | PAXUS(PAXUS28490)    | MATCH          
+[141/162] DVSDTA.USRDPF          | 6745305         | 2112153703      | 2026-07-02 16:09:30 | 6745302         | PAXUS(PAXUS28490)    | MATCH          
+[142/162] DVSDTA.VATAPF          | 6745313         | 2112153699      | 2026-07-02 16:09:29 | 6745309         | PAXUS(PAXUS28490)    | MATCH          
+[143/162] DVSDTA.VOYGPF          | 6745322         | 2112153699      | 2026-07-02 16:09:29 | 6745313         | PAXUS(PAXUS28490)    | MATCH          
+[144/162] DVSDTA.WTSQPF          | 6745326         | 2112153699      | 2026-07-02 16:09:29 | 6745318         | PAXUS(PAXUS28490)    | MATCH          
+[145/162] DVSDTA.AGNTPF          | 6745326         | 2112153699      | 2026-07-02 16:09:29 | 6745322         | PAXUS(PAXUS28490)    | MATCH          
+[146/162] DVSDTA.VATHPF          | 6745327         | 2112153703      | 2026-07-02 16:09:30 | 6745326         | PAXUS(PAXUS28490)    | MATCH          
+[147/162] DVSDTA.SCEXPF          | 6745339         | 2112153703      | 2026-07-02 16:09:30 | 6745335         | PAXUS(PAXUS28490)    | MATCH          
+[148/162] DVSDTA.CHDRPF          | 6745339         | 2112135267      | 2026-07-02 16:07:27 | 6745330         | PAXUS(PAXUS28490)    | MATCH          
+[149/162] DVSDTA.ZEVIPF          | 6745339         | 2112153699      | 2026-07-02 16:09:29 | 6745339         | PAXUS(PAXUS28490)    | MATCH          
+[150/162] DVSDTA.ZENDPF          | 6745351         | 2112153699      | 2026-07-02 16:09:29 | 6745344         | PAXUS(PAXUS28490)    | MATCH          
+[151/162] DVSDTA.ZRPMPF          | 6745351         | 2112153699      | 2026-07-02 16:09:29 | 6745347         | PAXUS(PAXUS28490)    | MATCH          
+[152/162] DVSDTA.TPDTPF          | 6745351         | 2112153699      | 2026-07-02 16:09:29 | 6745351         | PAXUS(PAXUS28490)    | MATCH          
+[153/162] DVSDTA.AGCNPF          | 6745359         | 450993688       | 2025-10-10 22:11:39 | 6745354         | PAXUS(PAXUS28490)    | MATCH          
+[154/162] DVSDTA.NDRVPF          | 6745366         | 2112153699      | 2026-07-02 16:09:29 | 6745358         | PAXUS(PAXUS28490)    | MATCH          
+[155/162] DVSDTA.TPDTPF          | 6745366         | 2112153699      | 2026-07-02 16:09:29 | 6745363         | PAXUS(PAXUS28490)    | MATCH          
+[156/162] DVSDTA.CMXTPF          | 6745366         | 2112153699      | 2026-07-02 16:09:29 | 6745366         | PAXUS(PAXUS28490)    | MATCH          
+[157/162] DVSDTA.ENDNPF          | 6745369         | 2112153699      | 2026-07-02 16:09:29 | 6745369         | PAXUS(PAXUS28490)    | MATCH          
+[158/162] DVSDTA.ZTRNPF          | 6745372         | 2112154296      | 2026-07-02 16:09:42 | 6745372         | PAXUS(PAXUS28490)    | MATCH          
+[159/162] DVSDTA.RTRNPF          | 6745375         | 2112135146      | 2026-07-02 16:07:26 | 6745375         | PAXUS(PAXUS28490)    | MATCH          
+[160/162] DVSDTA.PREMPF          | 6745378         | 2112135146      | 2026-07-02 16:07:26 | 6745378         | PAXUS(PAXUS28490)    | MATCH          
+[161/162] DVSDTA.RTTYPF          | 6745381         | 2112154623      | 2026-07-02 16:09:47 | 6745381         | PAXUS(PAXUS28490)    | MATCH          
+[162/162] DVSDTA.ZTRNPF          | 6745384         | 2112135146      | 2026-07-02 16:07:26 | 6745384         | PAXUS(PAXUS28490)    | MATCH          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Execution Summary:
+  - Active Workers: 10 parallel threads
+  - Total Time: 105.39 seconds
+
+Sequence Lag & Audit Explanation:
+  - Current Seq: The latest sequence offset in the attached AS400 journal receiver.
+  - Meta Checkpoint: Syniti Replicate checkpoint sequence recorded in metadata.
+  - Last Record Seq: The actual highest transaction sequence printed in the journal for this table.
+

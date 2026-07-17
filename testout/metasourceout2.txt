@@ -1,0 +1,152 @@
+Loaded configurations from: db_config.json
+========================================================================
+METADATA SOURCE INITIALIZATION (Version: v1.5-Timezone-Sync-Fix)
+------------------------------------------------------------------------
+Source Type: MSSQL
+MSSQL Connection: jdbc:sqlserver://192.168.2.205;databaseName=SynitiMetadate;user=sa;Password=******;encrypt=false;trustServerCertificate=true;
+Log File Path: metasourceout2.txt
+========================================================================
+
+Skip querying attached journal receiver.
+
+2. EXAMINING TABLES...
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Source Table (Tgt Path)                                      | Meta Col Cnt | DB Col Cnt | Meta PKs                     | DB PKs                       | Schema Status  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[1/131] DVSDTA.CPATPF (Polisy400.dbo.CPATPF)                 | 23           | 23         | CLMPFX,VALIDFLAG,TRANSACT... |                              | VIRTUAL PK     
+[2/131] DVSDTA.AGCNPF (Polisy400SAP.dbo.AGCNPF)              | 10           | 10         | CLNTNAME,AGNTNUM,AGNTCOY,... |                              | VIRTUAL PK     
+[3/131] DVSDTA.CMXTPF (Polisy400.dbo.CMXTPF)                 | 28           | 28         | SEQDRV,CLMPFX,DLIST,CLAIM... |                              | VIRTUAL PK     
+[4/131] DVSDTA.CLNTPF (Polisy400SAP.dbo.CLNTPF)              | 106          | 106        | CLNTPFX,CLNTNUM,CLNTCOY      |                              | VIRTUAL PK     
+[5/131] DVSDTA.CLXDPF (Polisy400SAP.dbo.CLXDPF)              | 40           | 40         | CLAIM,VALIDFLAG              |                              | VIRTUAL PK     
+[6/131] DVSDTA.CLSPPF (Polisy400.dbo.CLSPPF)                 | 62           | 62         | CHDRPFX,CHDRNUM,DTEEFF,TR... |                              | VIRTUAL PK     
+[7/131] DVSDTA.CHDRPF (Polisy400SAP.dbo.CHDRPF)              | 235          | 235        | CHDRNUM,VALIDFLAG,CHDRPFX... |                              | VIRTUAL PK     
+[8/131] DVSDTA.CLRRPF (Polisy400.dbo.CLRRPF)                 | 11           | 11         | FORENUM,CLRRROLE,FORECOY,... |                              | VIRTUAL PK     
+[9/131] DVSDTA.CPIAPF (Polisy400SAP.dbo.CPIAPF)              | 26           | 26         | CLMPFX,CLMCOY,VALIDFLAG,C... |                              | VIRTUAL PK     
+[10/131] DVSDTA.CLRIPF (Polisy400.dbo.CLRIPF)                | 30           | 30         | RECSEQ,CLMPFX,CLMCOY,CLAI... |                              | VIRTUAL PK     
+[11/131] DVSDTA.COINPF (Polisy400.dbo.COINPF)                | 24           | 24         | AGNTCOY,DTEEFF,TRANNO,CHD... |                              | VIRTUAL PK     
+[12/131] DVSDTA.BABRPF (Polisy400SAP.dbo.BABRPF)             | 33           | 33         | BANKKEY                      |                              | VIRTUAL PK     
+[13/131] DVSDTA.CMOVPF (Polisy400SAP.dbo.CMOVPF)             | 49           | 49         | CLMPFX,TRANNO,CLAIM,VALID... |                              | VIRTUAL PK     
+[14/131] DVSDTA.ASRDPF (Polisy400.dbo.ASRDPF)                | 13           | 13         | CLNTNUM,FIELD_TYPE,CLNTPF... |                              | VIRTUAL PK     
+[15/131] DVSDTA.AGPLPF (Polisy400SAP.dbo.AGPLPF)             | 23           | 23         | AGNTCOY,AGNTPFX,AGNTNUM      |                              | VIRTUAL PK     
+[16/131] DVSDTA.CCGOPF (Polisy400.dbo.CCGOPF)                | 31           | 31         | CLMPFX,CLMCOY,CLAIM,VALID... |                              | VIRTUAL PK     
+[17/131] DVSDTA.BOILPF (Polisy400.dbo.BOILPF)                | 51           | 51         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[18/131] DVSDTA.CCINPF (Polisy400.dbo.CCINPF)                | 48           | 48         | CHDRPFX,DTEEFF,CHDRNO,TRA... |                              | VIRTUAL PK     
+[19/131] DVSDTA.AGSTPF (Polisy400.dbo.AGSTPF)                | 13           | 13         | AGNTCOY,AGNTPFX,AGNTNUM      |                              | VIRTUAL PK     
+[20/131] DVSDTA.AGNTPF (Polisy400SAP.dbo.AGNTPF)             | 62           | 62         | AGNTPFX,AGNTCOY,AGNTNUM      |                              | VIRTUAL PK     
+[21/131] DVSDTA.CLRCPF (Polisy400.dbo.CLRCPF)                | 22           | 22         | CLMPFX,CLMCOY,CLAIM,SNO      |                              | VIRTUAL PK     
+[22/131] DVSDTA.CLAMPF (Polisy400SAP.dbo.CLAMPF)             | 67           | 67         | CLMPFX,CLMCOY,CLAMEFF,CLA... |                              | VIRTUAL PK     
+[23/131] DVSDTA.CHEQPF (Polisy400SAP.dbo.CHEQPF)             | 47           | 47         | REQNCOY,REQNNO               |                              | VIRTUAL PK     
+[24/131] DVSDTA.CHULPF (Polisy400.dbo.CHULPF)                | 26           | 26         | CLMPFX,VALIDFLAG,CLMCOY,C... |                              | VIRTUAL PK     
+[25/131] DVSDTA.CFIRPF (Polisy400.dbo.CFIRPF)                | 22           | 22         | CLMPFX,CLMCOY,VALIDFLAG,C... |                              | VIRTUAL PK     
+[26/131] DVSDTA.CHEXPF (Polisy400SAP.dbo.CHEXPF)             | 27           | 27         | CHDRPFX,TRANNO,CHDRCOY,VA... |                              | VIRTUAL PK     
+[27/131] DVSDTA.CSGOPF (Polisy400.dbo.CSGOPF)                | 12           | 12         | VALIDFLAG,CLMCOY,CLAIM,CL... |                              | VIRTUAL PK     
+[28/131] DVSDTA.CLDMPF (Polisy400.dbo.CLDMPF)                | 10           | 10         | DMGTYP,DMGCDE,CLMCOY,CLAI... |                              | VIRTUAL PK     
+[29/131] DVSDTA.EFIRPF (Polisy400.dbo.EFIRPF)                | 36           | 36         | RSKCOY,DTEEFF,RSKPFX,CHDR... |                              | VIRTUAL PK     
+[30/131] DVSDTA.INTPPF (Polisy400.dbo.INTPPF)                | 17           | 17         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[31/131] DVSDTA.DMGDPF (Polisy400.dbo.DMGDPF)                | 20           | 20         | CLMPFX,TRANNO,CLMCOY,FIEL... |                              | VIRTUAL PK     
+[32/131] DVSDTA.GLSBPF (Polisy400.dbo.GLSBPF)                | 11           | 11         | GLSTPFX01,GLSTCDE01,GLSTC... |                              | VIRTUAL PK     
+[33/131] DVSDTA.CPMTPF (Polisy400SAP.dbo.CPMTPF)             | 56           | 56         | CLMPFX,CLMCOY,CLAIM,VALID... |                              | VIRTUAL PK     
+[34/131] DVSDTA.INJDPF (Polisy400.dbo.INJDPF)                | 23           | 23         | CLMPFX,CLMCOY,CLAIM,CLNTS... |                              | VIRTUAL PK     
+[35/131] DVSDTA.CSHUPF (Polisy400.dbo.CSHUPF)                | 11           | 11         | VALIDFLAG,CLMCOY,CLAIM,CL... |                              | VIRTUAL PK     
+[36/131] DVSDTA.ENDXPF (Polisy400.dbo.ENDXPF)                | 13           | 13         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[37/131] DVSDTA.GENLPF (Polisy400.dbo.GENLPF)                | 18           | 18         | GENLPFX,GENLCUR,GENLCDE,G... |                              | VIRTUAL PK     
+[38/131] DVSDTA.ENDNPF (Polisy400SAP.dbo.ENDNPF)             | 13           | 13         | DTEEFF,CHDRNUM,TRANNO,VAL... |                              | VIRTUAL PK     
+[39/131] DVSDTA.GENPPF (Polisy400.dbo.GENPPF)                | 18           | 18         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[40/131] DVSDTA.GENVPF (Polisy400.dbo.GENVPF)                | 25           | 25         | GENVYR,GENVCOY,GENVPFX,GE... |                              | VIRTUAL PK     
+[41/131] DVSDTA.IFIRPF (Polisy400.dbo.IFIRPF)                | 10           | 10         | VALIDFLAG,CLMCOY,CLAIM,FR... |                              | VIRTUAL PK     
+[42/131] DVSDTA.RINTPF (Polisy400.dbo.RINTPF)                | 58           | 58         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[43/131] DVSDTA.CRESPF (Polisy400.dbo.CRESPF)                | 17           | 17         | CLMPFX,CLMCOY,RSCD,PRCL,C... |                              | VIRTUAL PK     
+[44/131] DVSDTA.IARRPF (Polisy400.dbo.IARRPF)                | 46           | 46         | RSKCOY,CHDRNO,RSKPFX,VALI... |                              | VIRTUAL PK     
+[45/131] DVSDTA.CRPMPF (Polisy400.dbo.CRPMPF)                | 55           | 55         | CHDRPFX,AGNTPFX,DTEEFF,AG... |                              | VIRTUAL PK     
+[46/131] DVSDTA.CTRNPF (Polisy400SAP.dbo.CTRNPF)             | 13           | 13         | CLMPFX,TRANNO,CLMCOY,RSCD... |                              | VIRTUAL PK     
+[47/131] DVSDTA.FACMPF (Polisy400.dbo.FACMPF)                | 40           | 40         | LOCREG,FREG,STATECDE         |                              | VIRTUAL PK     
+[48/131] DVSDTA.RARIPF (Polisy400.dbo.RARIPF)                | 42           | 42         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[49/131] DVSDTA.DESCPF (Polisy400SAP.dbo.DESCPF)             | 12           | 12         | DESCPFX,ITEMSEQ,DESCITEM,... |                              | VIRTUAL PK     
+[50/131] DVSDTA.RCARPF (Polisy400.dbo.RCARPF)                | 49           | 49         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[51/131] DVSDTA.SPIAPF (Polisy400.dbo.SPIAPF)                | 33           | 33         | RSKCOY,DTEEFF,RSKPFX,CHDR... |                              | VIRTUAL PK     
+[52/131] DVSDTA.RFIRPF (Polisy400.dbo.RFIRPF)                | 104          | 104        | TRANNO,RSKCOY,VALID_FLAG,... |                              | VIRTUAL PK     
+[53/131] DVSDTA.RISKPF (Polisy400.dbo.RISKPF)                | 22           | 22         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[54/131] DVSDTA.SMCPPF (Polisy400.dbo.SMCPPF)                | 27           | 27         | RSKCOY,SNO,DTEEFF,RSKPFX,... |                              | VIRTUAL PK     
+[55/131] DVSDTA.SFIRPF (Polisy400.dbo.SFIRPF)                | 27           | 27         | RSKCOY,SNO,DTEEFF,JOINSEQ... |                              | VIRTUAL PK     
+[56/131] DVSDTA.RTTYPF (Polisy400.dbo.RTTYPF)                | 29           | 29         | RSKCOY,TPFX,CHDRNO,RSKPFX... |                              | VIRTUAL PK     
+[57/131] DVSDTA.NDRVPF (Polisy400.dbo.NDRVPF)                | 29           | 29         | RSKCOY,ZSNO,DTEEFF,RSKPFX... |                              | VIRTUAL PK     
+[58/131] DVSDTA.PINSPF (Polisy400.dbo.PINSPF)                | 64           | 64         | CHDRNUM,TRANNO,CHDRCOY,VA... |                              | VIRTUAL PK     
+[59/131] DVSDTA.SBOIPF (Polisy400.dbo.SBOIPF)                | 19           | 19         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[60/131] DVSDTA.PPIAPF (Polisy400.dbo.PPIAPF)                | 62           | 62         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[61/131] DVSDTA.SCEXPF (Polisy400.dbo.SCEXPF)                | 13           | 13         | DTEEFF,RSKNO,TRANNO,CHDRN... |                              | VIRTUAL PK     
+[62/131] DVSDTA.SCARPF (Polisy400.dbo.SCARPF)                | 18           | 18         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[63/131] DVSDTA.SCGOPF (Polisy400.dbo.SCGOPF)                | 18           | 18         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[64/131] DVSDTA.SMONPF (Polisy400.dbo.SMONPF)                | 22           | 22         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[65/131] DVSDTA.WBACPF (Polisy400.dbo.WBACPF)                | 20           | 20         | ZBONCOY,ZBONREG              |                              | VIRTUAL PK     
+[66/131] DVSDTA.RMAPPF (Polisy400.dbo.RMAPPF)                | 39           | 39         | RSKCOY,DTEEFF,RSKPFX,CHDR... |                              | VIRTUAL PK     
+[67/131] DVSDTA.PYXDPF (Polisy400.dbo.PYXDPF)                | 34           | 34         | RDOCPFX,RDOCNUM,RDOCCOY      |                              | VIRTUAL PK     
+[68/131] DVSDTA.LTRNPF (Polisy400.dbo.LTRNPF)                | 19           | 19         | LACCOY,CLMPFX,TRANNO,CLMC... |                              | VIRTUAL PK     
+[69/131] DVSDTA.SIARPF (Polisy400.dbo.SIARPF)                | 17           | 17         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[70/131] DVSDTA.LNAMPF (Polisy400.dbo.LNAMPF)                | 6            | 6          | LNAM,CHDRCOY,CHDRNUM         |                              | VIRTUAL PK     
+[71/131] DVSDTA.WCARPF (Polisy400.dbo.WCARPF)                | 18           | 18         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[72/131] DVSDTA.SCADPF (Polisy400.dbo.SCADPF)                | 16           | 16         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[73/131] DVSDTA.SBONPF (Polisy400.dbo.SBONPF)                | 21           | 21         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[74/131] DVSDTA.RIINPF (Polisy400.dbo.RIINPF)                | 21           | 21         | DTEEFF,CHDRNUM,TRANNO,CHD... |                              | VIRTUAL PK     
+[75/131] DVSDTA.SCTXPF (Polisy400.dbo.SCTXPF)                | 10           | 10         | SCDTLNE,JOB_NAME,SEQNUMB,... |                              | VIRTUAL PK     
+[76/131] DVSDTA.TPDTPF (Polisy400.dbo.TPDTPF)                | 26           | 26         | CLMPFX,CLMCOY,CLNTSEQ,CLAIM  |                              | VIRTUAL PK     
+[77/131] DVSDTA.SSCAPF (Polisy400.dbo.SSCAPF)                | 16           | 16         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[78/131] DVSDTA.RHULPF (Polisy400.dbo.RHULPF)                | 48           | 48         | RSKPFX,CHDRNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[79/131] DVSDTA.VATSPF (Polisy400SAP.dbo.VATSPF)             | 53           | 53         | VDOCCOY,CHDRNUM,VDOCBRN,P... |                              | VIRTUAL PK     
+[80/131] DVSDTA.SINTPF (Polisy400.dbo.SINTPF)                | 19           | 19         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[81/131] DVSDTA.SEETPF (Polisy400.dbo.SEETPF)                | 19           | 19         | JOINSEQ,RSKCOY,DTEEFF,RSK... |                              | VIRTUAL PK     
+[82/131] DVSDTA.ITEMPF (Polisy400SAP.dbo.ITEMPF)             | 14           | 14         | ITEMTABL,ITMFRM,ITEMITEM,... |                              | VIRTUAL PK     
+[83/131] DVSDTA.SLIAPF (Polisy400.dbo.SLIAPF)                | 14           | 14         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[84/131] DVSDTA.MONEPF (Polisy400.dbo.MONEPF)                | 39           | 39         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[85/131] DVSDTA.RFACPF (Polisy400.dbo.RFACPF)                | 33           | 33         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[86/131] DVSDTA.WPINPF (Polisy400.dbo.WPINPF)                | 23           | 23         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[87/131] DVSDTA.PTXTPF (Polisy400.dbo.PTXTPF)                | 14           | 14         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[88/131] DVSDTA.RBONPF (Polisy400.dbo.RBONPF)                | 69           | 69         | RSKCOY,CHDRNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[89/131] DVSDTA.IPATPF (Polisy400.dbo.IPATPF)                | 15           | 15         | CLMPFX,CLMCOY,ITNO,CLAIM     |                              | VIRTUAL PK     
+[90/131] DVSDTA.RPRMPF (Polisy400.dbo.RPRMPF)                | 58           | 58         | RSKCOY,CEDTYP,DTEEFF,RSKP... |                              | VIRTUAL PK     
+[91/131] DVSDTA.STCKPF (Polisy400.dbo.STCKPF)                | 24           | 24         | STICKNO                      |                              | VIRTUAL PK     
+[92/131] DVSDTA.SHULPF (Polisy400.dbo.SHULPF)                | 22           | 22         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[93/131] DVSDTA.SARIPF (Polisy400.dbo.SARIPF)                | 20           | 20         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[94/131] DVSDTA.RIARPF (Polisy400.dbo.RIARPF)                | 39           | 39         | RSKCOY,CHDRNO,RSKPFX,VALI... |                              | VIRTUAL PK     
+[95/131] DVSDTA.RCGOPF (Polisy400.dbo.RCGOPF)                | 68           | 68         | RSKCOY,CHDRNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[96/131] DVSDTA.VACMPF (Polisy400.dbo.VACMPF)                | 38           | 38         | VPFX,VSSL,VCOY               |                              | VIRTUAL PK     
+[97/131] DVSDTA.PYADPF (Polisy400.dbo.PYADPF)                | 10           | 10         | RDOCNUM,RDOCCOY,RDOCPFX      |                              | VIRTUAL PK     
+[98/131] DVSDTA.RWSCPF (Polisy400.dbo.RWSCPF)                | 36           | 36         | RSKCOY,RSKNO,RSKPFX,CHDRN... |                              | VIRTUAL PK     
+[99/131] DVSDTA.RINSPF (Polisy400.dbo.RINSPF)                | 64           | 64         | INSTFROM,CHDRNUM,ACCNUM,T... |                              | VIRTUAL PK     
+[100/131] DVSDTA.PREQPF (Polisy400.dbo.PREQPF)               | 37           | 37         | JRNSEQ,EFFDATE,GLCODE,RDO... |                              | VIRTUAL PK     
+[101/131] DVSDTA.WDEDPF (Polisy400.dbo.WDEDPF)               | 16           | 16         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[102/131] DVSDTA.RTRNPF (Polisy400SAP.dbo.RTRNPF)            | 54           | 53         | RRN                          |                              | VIRTUAL PK (RRN)
+[103/131] DVSDTA.CLEXPF (Polisy400.dbo.CLEXPF)               | 16           | 16         | CLNTNUM,CLNTPFX,CLNTCOY      |                              | VIRTUAL PK     
+[104/131] DVSDTA.REETPF (Polisy400.dbo.REETPF)               | 41           | 41         | RSKCOY,RSKPFX,CHDRNO,VALI... |                              | VIRTUAL PK     
+[105/131] DVSDTA.VOYGPF (Polisy400.dbo.VOYGPF)               | 27           | 26         | RRN                          |                              | VIRTUAL PK (RRN)
+[106/131] DVSDTA.ZTRNPF (Polisy400SAP.dbo.ZTRNPF)            | 117          | 116        | RRN                          |                              | VIRTUAL PK (RRN)
+[107/131] DVSDTA.PREMPF (Polisy400SAP.dbo.PREMPF)            | 101          | 101        | RSKNO,RSKCOY,PREMCL,CRDAT... |                              | VIRTUAL PK     
+[108/131] DVSDTA.TRTYPF (Polisy400SAP.dbo.TRTYPF)            | 79           | 79         | TPFX,TACC,TRCOY              |                              | VIRTUAL PK     
+[109/131] DVSDTA.TRTPPF (Polisy400SAP.dbo.TRTPPF)            | 41           | 41         | PACC,PPFX,BCOY,TACC,TPFX,... |                              | VIRTUAL PK     
+[110/131] DVSDTA.RPMTPF (Polisy400.dbo.RPMTPF)               | 148          | 148        | RSKCOY,DTEEFF,RSKPFX,VALI... |                              | VIRTUAL PK     
+[111/131] DVSDTA.SARRPF (Polisy400.dbo.SARRPF)               | 14           | 13         | RRN                          |                              | VIRTUAL PK (RRN)
+[112/131] DVSDTA.BATCPF (Polisy400.dbo.BATCPF)               | 80           | 79         | RRN                          |                              | VIRTUAL PK (RRN)
+[113/131] DVSDTA.CLBAPF (Polisy400SAP.dbo.CLBAPF)            | 28           | 28         | CLNTNUM,BANKKEY,BANKACCKEY   |                              | VIRTUAL PK     
+[114/131] DVSDTA.VATHPF (Polisy400.dbo.VATHPF)               | 44           | 43         | RRN                          |                              | VIRTUAL PK (RRN)
+[115/131] DVSDTA.WTSQPF (Polisy400.dbo.WTSQPF)               | 10           | 9          | RRN                          |                              | VIRTUAL PK (RRN)
+[116/131] DVSDTA.VATPPF (Polisy400SAP.dbo.VATPPF)            | 31           | 31         | VDOCCOY,TRANSEQ,VDOCBRN,T... |                              | VIRTUAL PK     
+[117/131] DVSDTA.RBNKPF (Polisy400SAP.dbo.RBNKPF)            | 22           | 21         | RRN                          |                              | VIRTUAL PK (RRN)
+[118/131] DVSDTA.TRTBPF (Polisy400SAP.dbo.TRTBPF)            | 11           | 11         | TPFX,TRCOY,BCOY,TACC,BACC... |                              | VIRTUAL PK     
+[119/131] DVSDTA.SWSCPF (Polisy400.dbo.SWSCPF)               | 21           | 21         | RSKNO,TRANNO,CHDRNO,SNO      |                              | VIRTUAL PK     
+[120/131] DVSDTA.ZADDPF (Polisy400.dbo.ZADDPF)               | 10           | 10         | CHDRNO,TRANNO                |                              | VIRTUAL PK     
+[121/131] DVSDTA.LETCPF (Polisy400.dbo.LETCPF)               | 26           | 25         | RRN                          |                              | VIRTUAL PK (RRN)
+[122/131] DVSDTA.AGOAPF (Polisy400.dbo.AGOAPF)               | 12           | 11         | RRN                          |                              | VIRTUAL PK (RRN)
+[123/131] DVSDTA.AGMEPF (Polisy400.dbo.AGMEPF)               | 10           | 9          | RRN                          |                              | VIRTUAL PK (RRN)
+[124/131] DVSDTA.WTAXPF (Polisy400.dbo.WTAXPF)               | 28           | 27         | RRN                          |                              | VIRTUAL PK (RRN)
+[125/131] DVSDTA.VATAPF (Polisy400.dbo.VATAPF)               | 15           | 14         | RRN                          |                              | VIRTUAL PK (RRN)
+[126/131] DVSDTA.ZRPMPF (Polisy400.dbo.ZRPMPF)               | 16           | 16         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[127/131] DVSDTA.USRDPF (Polisy400.dbo.USRDPF)               | 17           | 16         | RRN                          |                              | VIRTUAL PK (RRN)
+[128/131] DVSDTA.ENRLPF (Polisy400.dbo.ENRLPF)               | 15           | 14         | RRN                          |                              | VIRTUAL PK (RRN)
+[129/131] DVSDTA.ZENDPF (Polisy400.dbo.ZENDPF)               | 13           | 13         | RSKCOY,DTEEFF,RSKNO,TRANN... |                              | VIRTUAL PK     
+[130/131] DVSDTA.CWSCPF (Polisy400.dbo.CWSCPF)               | 26           | 25         | RRN                          |                              | VIRTUAL PK (RRN)
+[131/131] DVSDTA.ZEVIPF (Polisy400.dbo.ZEVIPF)               | 41           | 41         | RSKCOY,DTEEFF,RSKPFX,CHDR... |                              | VIRTUAL PK     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Execution Summary:
+  - Active Workers: 10 parallel threads
+  - Total Time: 4.16 seconds
+

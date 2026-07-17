@@ -1,0 +1,152 @@
+Loaded configurations from: db_config.json
+========================================================================
+METADATA SOURCE INITIALIZATION (Version: v1.1-RRN-PK-Col)
+------------------------------------------------------------------------
+Source Type: MSSQL
+MSSQL Connection: jdbc:sqlserver://192.168.2.205;databaseName=SynitiMetadate;user=sa;Password=******;encrypt=false;trustServerCertificate=true;
+Log File Path: countafter.txt
+========================================================================
+
+Skip querying attached journal receiver.
+
+2. EXAMINING TABLES...
+------------------------------------------------------------------------------------------------------------------------
+Table Name                       | Src Max RRN  | Tgt Max RRN  | Src Row Count   | Tgt Row Count   | Diff Count   | Sync Status    
+------------------------------------------------------------------------------------------------------------------------
+[1/131] DVSDTA.CPIAPF            | 368950       | N/A          | 192869          | 192869          | 0            | MATCH          
+[2/131] DVSDTA.CMXTPF            | 2585611      | N/A          | 1839739         | 1839739         | 0            | MATCH          
+[3/131] DVSDTA.CPATPF            | 607439       | N/A          | 604614          | 604614          | 0            | MATCH          
+[4/131] DVSDTA.CLRIPF            | 3143457      | N/A          | 3139213         | 3139213         | 0            | MATCH          
+[5/131] DVSDTA.COINPF            | 185804       | N/A          | 153287          | 153287          | 0            | MATCH          
+[6/131] DVSDTA.AGNTPF            | 12050        | N/A          | 11420           | 11420           | 0            | MATCH          
+[7/131] DVSDTA.CLXDPF            | 14975933     | N/A          | 2648605         | 2648605         | 0            | MATCH          
+[8/131] DVSDTA.AGPLPF            | 12046        | N/A          | 11416           | 11416           | 0            | MATCH          
+[9/131] DVSDTA.AGSTPF            | 10987        | N/A          | 10968           | 10968           | 0            | MATCH          
+[10/131] DVSDTA.ASRDPF           | 6618         | N/A          | 6610            | 6610            | 0            | MATCH          
+[11/131] DVSDTA.BABRPF           | 6561         | N/A          | 6561            | 6561            | 0            | MATCH          
+[12/131] DVSDTA.BOILPF           | 1455         | N/A          | 1452            | 1452            | 0            | MATCH          
+[13/131] DVSDTA.CLSPPF           | 4825595      | N/A          | 4781317         | 4781317         | 0            | MATCH          
+[14/131] DVSDTA.CCINPF           | 37584        | N/A          | 37236           | 37236           | 0            | MATCH          
+[15/131] DVSDTA.CCGOPF           | 11511        | N/A          | 6952            | 6952            | 0            | MATCH          
+[16/131] DVSDTA.AGCNPF           | 16463661     | N/A          | 16463646        | N/A             | N/A          | ERROR          
+[17/131] DVSDTA.CFIRPF           | 13147        | N/A          | 7371            | 7371            | 0            | MATCH          
+[18/131] DVSDTA.CLRCPF           | 1801226      | N/A          | 453304          | 453304          | 0            | MATCH          
+[19/131] DVSDTA.CHULPF           | 217          | N/A          | 157             | 157             | 0            | MATCH          
+[20/131] DVSDTA.CHEQPF           | 2485357      | N/A          | 2485003         | 2485003         | 0            | MATCH          
+[21/131] DVSDTA.CSGOPF           | 12048        | N/A          | 6952            | 6952            | 0            | MATCH          
+[22/131] DVSDTA.CLDMPF           | 5459962      | N/A          | 5199471         | 5199471         | 0            | MATCH          
+[23/131] DVSDTA.EFIRPF           | 2710803      | N/A          | 2660010         | 2660010         | 0            | MATCH          
+[24/131] DVSDTA.INTPPF           | 3314892      | N/A          | 3208642         | 3208642         | 0            | MATCH          
+[25/131] DVSDTA.CLAMPF           | 18813113     | N/A          | 2648693         | 2648693         | 0            | MATCH          
+[26/131] DVSDTA.INJDPF           | 253158       | N/A          | 250959          | 250959          | 0            | MATCH          
+[27/131] DVSDTA.GLSBPF           | 516675       | N/A          | 516675          | 516675          | 0            | MATCH          
+[28/131] DVSDTA.GENLPF           | 516703       | N/A          | 514796          | 514796          | 0            | MATCH          
+[29/131] DVSDTA.ENDXPF           | 4685450      | N/A          | 3392956         | 3392956         | 0            | MATCH          
+[30/131] DVSDTA.CPMTPF           | 14251028     | N/A          | 1839739         | 1839739         | 0            | MATCH          
+[31/131] DVSDTA.CSHUPF           | 238          | N/A          | 157             | 157             | 0            | MATCH          
+[32/131] DVSDTA.GENVPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[33/131] DVSDTA.DESCPF           | 164642       | N/A          | 164491          | 164491          | 0            | MATCH          
+[34/131] DVSDTA.DMGDPF           | 7926269      | N/A          | 7887772         | 7887772         | 0            | MATCH          
+[35/131] DVSDTA.IFIRPF           | 116          | N/A          | 116             | 116             | 0            | MATCH          
+[36/131] DVSDTA.FACMPF           | 39090        | N/A          | 39075           | 39075           | 0            | MATCH          
+[37/131] DVSDTA.CRPMPF           | 130842       | N/A          | 128480          | 128480          | 0            | MATCH          
+[38/131] DVSDTA.CMOVPF           | 15576621     | N/A          | 15576551        | 15576551        | 0            | MATCH          
+[39/131] DVSDTA.CLNTPF           | 17234667     | N/A          | 17232601        | 17232601        | 0            | MATCH          
+[40/131] DVSDTA.IARRPF           | 7813         | N/A          | 7733            | 7733            | 0            | MATCH          
+[41/131] DVSDTA.RCARPF           | 27843        | N/A          | 27639           | 27639           | 0            | MATCH          
+[42/131] DVSDTA.RARIPF           | 1193554      | N/A          | 1190332         | 1190332         | 0            | MATCH          
+[43/131] DVSDTA.RINTPF           | 36318        | N/A          | 36212           | 36212           | 0            | MATCH          
+[44/131] DVSDTA.CRESPF           | 5234260      | N/A          | 5212371         | 5212371         | 0            | MATCH          
+[45/131] DVSDTA.NDRVPF           | 260713       | N/A          | 232706          | 232706          | 0            | MATCH          
+[46/131] DVSDTA.ENDNPF           | 23613496     | N/A          | 20420573        | 20420573        | 0            | MATCH          
+[47/131] DVSDTA.CLRRPF           | 34425110     | N/A          | 32530686        | 32530687        | N/A          | MISMATCH (COUNT)
+[48/131] DVSDTA.SFIRPF           | 6184988      | N/A          | 6090721         | 6090721         | 0            | MATCH          
+[49/131] DVSDTA.CHEXPF           | 39896460     | N/A          | 37346584        | 37346582        | 2            | MISMATCH (COUNT)
+[50/131] DVSDTA.PINSPF           | 42021        | N/A          | 32765           | 32765           | 0            | MATCH          
+[51/131] DVSDTA.SBOIPF           | 1481         | N/A          | 1478            | 1478            | 0            | MATCH          
+[52/131] DVSDTA.SCEXPF           | 1388561      | N/A          | 1355652         | 1355652         | 0            | MATCH          
+[53/131] DVSDTA.SIARPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[54/131] DVSDTA.PPIAPF           | 2270535      | N/A          | 2263948         | 2263948         | 0            | MATCH          
+[55/131] DVSDTA.SCARPF           | 27703        | N/A          | 27501           | 27501           | 0            | MATCH          
+[56/131] DVSDTA.RFIRPF           | 2663757      | N/A          | 2629933         | 2629933         | 0            | MATCH          
+[57/131] DVSDTA.PYXDPF           | 201394       | N/A          | 201394          | 201394          | 0            | MATCH          
+[58/131] DVSDTA.WBACPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[59/131] DVSDTA.SMONPF           | 15497        | N/A          | 15341           | 15341           | 0            | MATCH          
+[60/131] DVSDTA.LNAMPF           | 3091889      | N/A          | 2873088         | 2873088         | 0            | MATCH          
+[61/131] DVSDTA.SPIAPF           | 8352728      | N/A          | 8311148         | 8311148         | 0            | MATCH          
+[62/131] DVSDTA.WCARPF           | 14           | N/A          | 11              | 11              | 0            | MATCH          
+[63/131] DVSDTA.RHULPF           | 3184         | N/A          | 3153            | 3153            | 0            | MATCH          
+[64/131] DVSDTA.LTRNPF           | 15167754     | N/A          | 15167675        | 15167675        | 0            | MATCH          
+[65/131] DVSDTA.SCGOPF           | 876759       | N/A          | 865677          | 865677          | 0            | MATCH          
+[66/131] DVSDTA.RIINPF           | 10065        | N/A          | 9806            | 9806            | 0            | MATCH          
+[67/131] DVSDTA.SSCAPF           | 52265        | N/A          | 51806           | 51806           | 0            | MATCH          
+[68/131] DVSDTA.SBONPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[69/131] DVSDTA.SINTPF           | 36321        | N/A          | 36215           | 36215           | 0            | MATCH          
+[70/131] DVSDTA.SCADPF           | 1238241      | N/A          | 937122          | 937122          | 0            | MATCH          
+[71/131] DVSDTA.CHDRPF           | 56979667     | N/A          | 37346581        | 37346582        | N/A          | MISMATCH (COUNT)
+[72/131] DVSDTA.MONEPF           | 6075         | N/A          | 6003            | 6003            | 0            | MATCH          
+[73/131] DVSDTA.CTRNPF           | 31338802     | N/A          | 31338677        | 31338677        | 0            | MATCH          
+[74/131] DVSDTA.SEETPF           | 3238         | N/A          | 3195            | 3195            | 0            | MATCH          
+[75/131] DVSDTA.WPINPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[76/131] DVSDTA.RFACPF           | 1055205      | N/A          | 1026866         | 1026866         | 0            | MATCH          
+[77/131] DVSDTA.IPATPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[78/131] DVSDTA.RBONPF           | 0            | N/A          | 0               | 0               | 0            | MATCH          
+[79/131] DVSDTA.SLIAPF           | 3254         | N/A          | 3216            | 3216            | 0            | MATCH          
+[80/131] DVSDTA.ITEMPF           | 171393       | N/A          | 170854          | 170841          | 13           | MISMATCH (COUNT)
+[81/131] DVSDTA.RISKPF           | 38322876     | N/A          | 36594482        | 36594481        | 1            | MISMATCH (COUNT)
+[82/131] DVSDTA.RIARPF           | 141          | N/A          | 134             | 134             | 0            | MATCH          
+[83/131] DVSDTA.SMCPPF           | 70361905     | N/A          | 34336255        | 34336255        | 0            | MATCH          
+[84/131] DVSDTA.PTXTPF           | 6156297      | N/A          | 4130858         | 4130858         | 0            | MATCH          
+[85/131] DVSDTA.SHULPF           | 3205         | N/A          | 3173            | 3173            | 0            | MATCH          
+[86/131] DVSDTA.VATSPF           | 13618814     | N/A          | 13618809        | 13618809        | 0            | MATCH          
+[87/131] DVSDTA.VACMPF           | 23762        | N/A          | 23762           | 23762           | 0            | MATCH          
+[88/131] DVSDTA.SCTXPF           | 13638755     | N/A          | 12963097        | 12963097        | 0            | MATCH          
+[89/131] DVSDTA.STCKPF           | 379691       | N/A          | 379691          | 379691          | 0            | MATCH          
+[90/131] DVSDTA.RWSCPF           | 127          | N/A          | 127             | 127             | 0            | MATCH          
+[91/131] DVSDTA.PYADPF           | 3223         | N/A          | 3223            | 3223            | 0            | MATCH          
+[92/131] DVSDTA.SARIPF           | 2139964      | N/A          | 2135692         | 2135692         | 0            | MATCH          
+[93/131] DVSDTA.RINSPF           | 57963        | N/A          | 46903           | 46902           | 1            | MISMATCH (COUNT)
+[94/131] DVSDTA.RCGOPF           | 876481       | N/A          | 865452          | 865452          | 0            | MATCH          
+[95/131] DVSDTA.REETPF           | 3238         | N/A          | 3195            | 3195            | 0            | MATCH          
+[96/131] DVSDTA.RMAPPF           | 36822662     | N/A          | 36589194        | 36589193        | 1            | MISMATCH (COUNT)
+[97/131] DVSDTA.TPDTPF           | 895970       | N/A          | 895750          | 895750          | 0            | MATCH          
+[98/131] DVSDTA.TRTYPF           | 1331         | N/A          | 1322            | 1322            | 0            | MATCH          
+[99/131] DVSDTA.WDEDPF           | 70785        | N/A          | 70158           | 70158           | 0            | MATCH          
+[100/131] DVSDTA.CLEXPF          | 628667       | N/A          | 628594          | 628594          | 0            | MATCH          
+[101/131] DVSDTA.VOYGPF          | 264677       | 264677       | 264677          | 264677          | 0            | MATCH          
+[102/131] DVSDTA.TRTPPF          | 8720         | N/A          | 4407            | 4407            | 0            | MATCH          
+[103/131] DVSDTA.TRTBPF          | 3988         | N/A          | 2055            | 2055            | 0            | MATCH          
+[104/131] DVSDTA.VATHPF          | 18832        | 18832        | 18832           | 18832           | 0            | MATCH          
+[105/131] DVSDTA.VATPPF          | 1569965      | N/A          | 1569567         | 1569567         | 0            | MATCH          
+[106/131] DVSDTA.RBNKPF          | 682091       | 682091       | 682090          | 682090          | 0            | MATCH          
+[107/131] DVSDTA.CLBAPF          | 42089        | N/A          | 42089           | 42089           | 0            | MATCH          
+[108/131] DVSDTA.SWSCPF          | 127          | N/A          | 127             | 127             | 0            | MATCH          
+[109/131] DVSDTA.ZADDPF          | 236126       | N/A          | 225069          | 225003          | 66           | MISMATCH (COUNT)
+[110/131] DVSDTA.SARRPF          | 0            | 0            | 0               | 0               | 0            | MATCH          
+[111/131] DVSDTA.BATCPF          | 9719466      | 9719466      | 2783437         | 2783437         | 0            | MATCH          
+[112/131] DVSDTA.WTSQPF          | 194          | 194          | 194             | 194             | 0            | MATCH          
+[113/131] DVSDTA.CWSCPF          | 10           | 10           | 8               | 8               | 0            | MATCH          
+[114/131] DVSDTA.AGMEPF          | 0            | 0            | 0               | 0               | 0            | MATCH          
+[115/131] DVSDTA.AGOAPF          | 0            | 0            | 0               | 0               | 0            | MATCH          
+[116/131] DVSDTA.VATAPF          | 69916        | 69916        | 69916           | 69916           | 0            | MATCH          
+[117/131] DVSDTA.ENRLPF          | 0            | 0            | 0               | 0               | 0            | MATCH          
+[118/131] DVSDTA.USRDPF          | 3092         | 3086         | 3092            | 3086            | 6            | MISMATCH (COUNT)
+[119/131] DVSDTA.LETCPF          | 0            | 0            | 0               | 0               | 0            | MATCH          
+[120/131] DVSDTA.WTAXPF          | 230973       | 230973       | 230973          | 230973          | 0            | MATCH          
+[121/131] DVSDTA.ZENDPF          | 43           | N/A          | 43              | 43              | 0            | MATCH          
+[122/131] DVSDTA.GENPPF          | 111998727    | N/A          | 107122359       | 107122359       | 0            | MATCH          
+[123/131] DVSDTA.ZEVIPF          | 208          | N/A          | 202             | 202             | 0            | MATCH          
+[124/131] DVSDTA.ZRPMPF          | 1501047      | N/A          | 1428113         | 1428110         | 3            | MISMATCH (COUNT)
+[125/131] DVSDTA.RPRMPF          | 43388457     | N/A          | 37968866        | 37968865        | 1            | MISMATCH (COUNT)
+[126/131] DVSDTA.PREQPF          | 5087018      | N/A          | 116641          | 116641          | 0            | MATCH          
+[127/131] DVSDTA.RTRNPF          | 55765172     | 55765172     | 55764845        | 55764845        | 0            | MATCH          
+[128/131] DVSDTA.RTTYPF          | 190600321    | N/A          | 111607945       | 111607943       | 2            | MISMATCH (COUNT)
+[129/131] DVSDTA.PREMPF          | 40832874     | N/A          | 40298591        | 40298590        | 1            | MISMATCH (COUNT)
+[130/131] DVSDTA.ZTRNPF          | 64212675     | 64212675     | 64187892        | 64187892        | 0            | MATCH          
+[131/131] DVSDTA.RPMTPF          | 31232341     | N/A          | 29559329        | 29559328        | 1            | MISMATCH (COUNT)
+------------------------------------------------------------------------------------------------------------------------
+
+Execution Summary:
+  - Active Workers: 10 parallel threads
+  - Total Time: 59.14 seconds
+

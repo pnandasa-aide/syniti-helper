@@ -1,0 +1,23 @@
+Logging and reconciliation script redirected to: customer_test.txt
+No --key specified. Auto-detecting key from metadata (MSSQL)...
+Auto-detected Key Column: CUSTOMER_ID
+Connecting to Source AS400 (161.82.146.249)...
+Connecting to Target MSSQL (192.168.13.226)...
+👉 Mode: Dry-Run (Default). SQL statements will be generated but NOT executed.
+Detecting columns to compare...
+Comparing key column: CUSTOMER_ID
+Comparing data columns: [FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, GENDER, EMAIL, PHONE_NUMBER, ADDRESS_LINE1, ADDRESS_LINE2, CITY, STATE, ZIP_CODE, COUNTRY, CUSTOMER_SINCE, CREDIT_SCORE, IS_ACTIVE, CREATED_DATE, LAST_UPDATED, TH_NAME, TH_LASTNAME]
+Querying source RRNs sequentially...
+Querying target RRNs sequentially...
+
+/* RECONCILIATION SCRIPT FOR TBLIBTST.CUSTOMERS -> synitidb.dbo.CUSTOMERS */
+
+
+==================================================
+RECONCILIATION SUMMARY FOR TBLIBTST.CUSTOMERS -> synitidb.dbo.CUSTOMERS
+==================================================
+Missing Records on Target (exist on Source): 0
+Orphan Records on Target (deleted on Source): 0
+Mismatched Columns Records (exist on both but different): 0
+Total Rows Processed: 2066
+--------------------------------------------------

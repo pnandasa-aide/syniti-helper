@@ -1,0 +1,20 @@
+Parsing metadata file: /home/ubuntu/_qoder/syniti/Metadata_20260702offline.xml
+Connection ID 2: MSSQL (Type: 1)
+Connection ID 1: AS400 (Type: 3)
+
+Connecting to AS400 to query live journal status...
+Checking journal status for TBLIBTST.DEMOTABLETEST_4 on journal TBLIBTST.QSQJRN...
+Checking journal status for TBLIBTST.DEMOTABLETEST_3 on journal TBLIBTST.QSQJRN...
+Checking journal status for TBLIBTST.DEMOTABLETEST_2 on journal TBLIBTST.QSQJRN...
+Checking journal status for TBLIBTST.CHDRPF50 on journal TBLIBTST.QSQJRN...
+
+==================================================================================================================================
+COMPARISON: SYNITI REPLICATION METADATA CHECKPOINT VS. AS400 LIVE JOURNAL
+==================================================================================================================================
+ReplID   | Src Table                 | Journal (Receiver)           | Metadata Seq | Live Seq     | Diff     | Metadata TS (UTC)   
+----------------------------------------------------------------------------------------------------------------------------------
+10       | TBLIBTST.DEMOTABLETEST_4  | TBLIBTST.QSQJRN (RCV0001)    | 100640       | 100639       | -1       | 2026-07-02 03:33:39 
+9        | TBLIBTST.DEMOTABLETEST_3  | TBLIBTST.QSQJRN (RCV0001)    | 100640       | 100628       | -12      | 2026-07-02 03:33:39 
+8        | TBLIBTST.DEMOTABLETEST_2  | TBLIBTST.QSQJRN (RCV0001)    | 100640       | 100640       | 0        | 2026-07-02 03:33:39 
+7        | TBLIBTST.CHDRPF50         | TBLIBTST.QSQJRN (RCV0001)    | 100640       | 100627       | -13      | 2026-07-02 03:33:39 
+==================================================================================================================================

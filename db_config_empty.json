@@ -1,0 +1,20 @@
+{
+  "AS400": {
+    "Host": "161.82.146.249",
+    "User": "user001",
+    "Password": "",
+    "DriverPath": "C:\\Program Files\\Syniti\\Data Replication V9\\Ritmo_i\\lib\\Sql400.dll"
+  },
+  "Metadata": {
+    "SourceType": "SQLCE",
+    "XmlPath": "Metadata_20260702offline.xml",
+    "SqlCePath": "C:\\Program Files\\Syniti\\Data Replication V9\\SQLServerCe\\metadata.sdf",
+    "MssqlConnectionString": "Server=localhost;Database=SynitiMetadata;User ID=sa;Password=your_password;"
+  },
+  "TargetMSSQL": {
+    "Host": "192.168.13.226",
+    "Database": "synitidb",
+    "User": "sa",
+    "Password": ""
+  }
+}

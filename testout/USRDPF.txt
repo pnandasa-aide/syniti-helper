@@ -1,0 +1,35 @@
+Loaded configurations from: db_config.json
+========================================================================
+METADATA SOURCE INITIALIZATION (Version: v1.1-RRN-PK-Col)
+------------------------------------------------------------------------
+Source Type: XML
+XML File Path: Metadata_20260710.xml
+Log File Path: USRDPF.txt
+========================================================================
+
+Auto-detected source ConnectionID: 2
+Connecting to AS400 (192.168.1.251) via JDBC...
+
+1. QUERYING ATTACHED JOURNAL RECEIVER & SEQUENCE ON AS400... (For Sequence Check)
+
+2. EXAMINING TABLES...
+----------------------------------------------------------------------------------------------------------------
+Table Name                       | Sample Type     | Mapped Cols  | Checked Rows | Mismatched Rows | Sync Status 
+----------------------------------------------------------------------------------------------------------------
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3091) -> ROW MISSING!
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3087) -> ROW MISSING!
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3086) -> Col(USER_END_DATE): Src='null' vs Tgt='2050-08-01'
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3088) -> ROW MISSING!
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3089) -> ROW MISSING!
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3092) -> ROW MISSING!
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3090) -> ROW MISSING!
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3084) -> Col(USER_END_DATE): Src='null' vs Tgt='2050-05-26'
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3085) -> Col(USER_END_DATE): Src='null' vs Tgt='2050-05-27'
+   [VERBOSE] DVSDTA.USRDPF Row: PKs(RRN=3083) -> Col(USER_END_DATE): Src='null' vs Tgt='2050-12-31'
+[1/1] DVSDTA.USRDPF              | LAST (10)       | 17           | 10           | 10              | MISMATCH! (Col: USER_END_DATE)
+----------------------------------------------------------------------------------------------------------------
+
+Execution Summary:
+  - Active Workers: 10 parallel threads
+  - Total Time: 1.00 seconds
+

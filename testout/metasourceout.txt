@@ -1,0 +1,152 @@
+Loaded configurations from: db_config.json
+========================================================================
+METADATA SOURCE INITIALIZATION (Version: v1.1-RRN-PK-Col)
+------------------------------------------------------------------------
+Source Type: MSSQL
+MSSQL Connection: jdbc:sqlserver://192.168.2.205;databaseName=SynitiMetadate;user=sa;Password=******;encrypt=false;trustServerCertificate=true;
+Log File Path: metasourceout.txt
+========================================================================
+
+Skip querying attached journal receiver.
+
+2. EXAMINING TABLES...
+--------------------------------------------------------------------------------------------------------------------------------------------
+Table Name                       | Meta Col Cnt | DB Col Cnt | Meta PKs                     | DB PKs                       | Schema Status  
+--------------------------------------------------------------------------------------------------------------------------------------------
+[1/131] DVSDTA.CLNTPF            | 106          | 106        | CLNTNUM,CLNTCOY,CLNTPFX      |                              | VIRTUAL PK     
+[2/131] DVSDTA.CLXDPF            | 40           | 40         | VALIDFLAG,CLAIM              |                              | VIRTUAL PK     
+[3/131] DVSDTA.CLSPPF            | 62           | 62         | DTEEFF,TRANNO,RSKNO,CHDRN... |                              | VIRTUAL PK     
+[4/131] DVSDTA.AGNTPF            | 62           | 62         | AGNTNUM,AGNTCOY,AGNTPFX      |                              | VIRTUAL PK     
+[5/131] DVSDTA.CMOVPF            | 49           | 49         | VALIDFLAG,TRANNO,CLAIM,CL... |                              | VIRTUAL PK     
+[6/131] DVSDTA.COINPF            | 24           | 24         | AGNTNUM,AGNTCOY,AGNTPFX,D... |                              | VIRTUAL PK     
+[7/131] DVSDTA.AGPLPF            | 23           | 23         | AGNTNUM,AGNTCOY,AGNTPFX      |                              | VIRTUAL PK     
+[8/131] DVSDTA.ASRDPF            | 13           | 13         | OREGNUM,FIELD_TYPE,CLNTNU... |                              | VIRTUAL PK     
+[9/131] DVSDTA.AGSTPF            | 13           | 13         | AGNTNUM,AGNTCOY,AGNTPFX      |                              | VIRTUAL PK     
+[10/131] DVSDTA.BABRPF           | 33           | 33         | BANKKEY                      |                              | VIRTUAL PK     
+[11/131] DVSDTA.CCINPF           | 48           | 48         | TRANNO,DTEEFF,CHDRNO,CHDR... |                              | VIRTUAL PK     
+[12/131] DVSDTA.BOILPF           | 51           | 51         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[13/131] DVSDTA.CHEXPF           | 27           | 27         | TRANNO,CURRFROM,VALIDFLAG... |                              | VIRTUAL PK     
+[14/131] DVSDTA.CHEQPF           | 47           | 47         | REQNNO,REQNCOY               |                              | VIRTUAL PK     
+[15/131] DVSDTA.CCGOPF           | 31           | 31         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[16/131] DVSDTA.CLDMPF           | 10           | 10         | DMGCDE,CLNTSEQ,DMGTYP,CLA... |                              | VIRTUAL PK     
+[17/131] DVSDTA.CFIRPF           | 22           | 22         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[18/131] DVSDTA.CLRCPF           | 22           | 22         | SNO,CLAIM,CLMCOY,CLMPFX      |                              | VIRTUAL PK     
+[19/131] DVSDTA.CHULPF           | 26           | 26         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[20/131] DVSDTA.CLAMPF           | 67           | 67         | CHDRNUM,CLAMEFF,TRANNO,VA... |                              | VIRTUAL PK     
+[21/131] DVSDTA.EFIRPF           | 36           | 36         | TRANNO,DTEEFF,RSKNO,CHDRN... |                              | VIRTUAL PK     
+[22/131] DVSDTA.INTPPF           | 17           | 17         | SEQNO,DTEEFF,TRANNO,VALID... |                              | VIRTUAL PK     
+[23/131] DVSDTA.CSGOPF           | 12           | 12         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[24/131] DVSDTA.ENDNPF           | 13           | 13         | DTEEFF,TRANID,SEQNOEN,TRA... |                              | VIRTUAL PK     
+[25/131] DVSDTA.INJDPF           | 23           | 23         | CLNTCOY,CLNTPFX,CLNTSEQ,C... |                              | VIRTUAL PK     
+[26/131] DVSDTA.GLSBPF           | 11           | 11         | GLSTCDE02,GLSTCDE01,GLSTC... |                              | VIRTUAL PK     
+[27/131] DVSDTA.DMGDPF           | 20           | 20         | TRANDATE,SEQNUMB,FIELD_TY... |                              | VIRTUAL PK     
+[28/131] DVSDTA.GENLPF           | 18           | 18         | GENLCDE,GENLCUR,GENLCOY,G... |                              | VIRTUAL PK     
+[29/131] DVSDTA.CPMTPF           | 56           | 56         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[30/131] DVSDTA.ENDXPF           | 13           | 13         | SEQNOEN,TRANNO,DTEEFF,RSK... |                              | VIRTUAL PK     
+[31/131] DVSDTA.GENVPF           | 25           | 25         | GENVCDE,GENVYR,GENVTYP,GE... |                              | VIRTUAL PK     
+[32/131] DVSDTA.CSHUPF           | 11           | 11         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[33/131] DVSDTA.GENPPF           | 18           | 18         | JOB_NAME,INTSNO,DTETER,DT... |                              | VIRTUAL PK     
+[34/131] DVSDTA.CPATPF           | 23           | 23         | TRANSACTION_TIME,TRANSACT... |                              | VIRTUAL PK     
+[35/131] DVSDTA.CHDRPF           | 235          | 235        | STATREASN,CURRFROM,VALIDF... |                              | VIRTUAL PK     
+[36/131] DVSDTA.CPIAPF           | 26           | 26         | VALIDFLAG,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[37/131] DVSDTA.AGCNPF           | 10           | 10         | CLNTNAME,CLNTNUM,CLNTCOY,... |                              | VIRTUAL PK     
+[38/131] DVSDTA.CLRRPF           | 11           | 11         | FORENUM,FORECOY,FOREPFX,C... |                              | VIRTUAL PK     
+[39/131] DVSDTA.CMXTPF           | 28           | 28         | SEQDRV,DLIST,VALIDFLAG,CL... |                              | VIRTUAL PK     
+[40/131] DVSDTA.CLRIPF           | 30           | 30         | LACNUM,RECSEQ,RECTYP,CLAI... |                              | VIRTUAL PK     
+[41/131] DVSDTA.CRPMPF           | 55           | 55         | AGNTNUM,AGNTCOY,AGNTPFX,T... |                              | VIRTUAL PK     
+[42/131] DVSDTA.DESCPF           | 12           | 12         | LANGUAGE,ITEMSEQ,DESCITEM... |                              | VIRTUAL PK     
+[43/131] DVSDTA.IFIRPF           | 10           | 10         | FRIT,VALIDFLAG,CLAIM,CLMC... |                              | VIRTUAL PK     
+[44/131] DVSDTA.RCARPF           | 49           | 49         | DTEEFF,TRANNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[45/131] DVSDTA.FACMPF           | 40           | 40         | FREG,LOCREG,STATECDE         |                              | VIRTUAL PK     
+[46/131] DVSDTA.RARIPF           | 42           | 42         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[47/131] DVSDTA.IARRPF           | 46           | 46         | DTEEFF,TRANNO,CHDRNO,VALI... |                              | VIRTUAL PK     
+[48/131] DVSDTA.CTRNPF           | 13           | 13         | RSCD,PRCL,TRANNO,CLAIM,CL... |                              | VIRTUAL PK     
+[49/131] DVSDTA.CRESPF           | 17           | 17         | RSCD,PRCL,CLAIM,CLMCOY,CL... |                              | VIRTUAL PK     
+[50/131] DVSDTA.RINTPF           | 58           | 58         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[51/131] DVSDTA.RTTYPF           | 29           | 29         | TACC,TRCOY,TPFX,SEQNO,TRA... |                              | VIRTUAL PK     
+[52/131] DVSDTA.NDRVPF           | 29           | 29         | ZSNO,TRANNO,DTEEFF,VALID_... |                              | VIRTUAL PK     
+[53/131] DVSDTA.SMCPPF           | 27           | 27         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[54/131] DVSDTA.SPIAPF           | 33           | 33         | SRLNO,TRANNO,DTEEFF,VALID... |                              | VIRTUAL PK     
+[55/131] DVSDTA.RFIRPF           | 104          | 104        | DTEEFF,TRANNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[56/131] DVSDTA.PPIAPF           | 62           | 62         | DTEEFF,TRANNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[57/131] DVSDTA.SBOIPF           | 19           | 19         | TRANNO,SNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[58/131] DVSDTA.RISKPF           | 22           | 22         | DTETER,DTEATT,DTEEFF,TRAN... |                              | VIRTUAL PK     
+[59/131] DVSDTA.SFIRPF           | 27           | 27         | TRANNO,JOINSEQ,SNO,DTEEFF... |                              | VIRTUAL PK     
+[60/131] DVSDTA.PINSPF           | 64           | 64         | CHDRCOY,CHDRNUM,VALIDFLAG... |                              | VIRTUAL PK     
+[61/131] DVSDTA.PYXDPF           | 34           | 34         | RDOCNUM,RDOCCOY,RDOCPFX      |                              | VIRTUAL PK     
+[62/131] DVSDTA.SIARPF           | 17           | 17         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[63/131] DVSDTA.SCEXPF           | 13           | 13         | COWNNUM,DTETER,DTEATT,DTE... |                              | VIRTUAL PK     
+[64/131] DVSDTA.SMONPF           | 22           | 22         | TRANNO,SNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[65/131] DVSDTA.SCGOPF           | 18           | 18         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[66/131] DVSDTA.LTRNPF           | 19           | 19         | LACTYP,LACNUM,LACCOY,LACP... |                              | VIRTUAL PK     
+[67/131] DVSDTA.SCARPF           | 18           | 18         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[68/131] DVSDTA.WBACPF           | 20           | 20         | ZBONREG,ZBONCOY              |                              | VIRTUAL PK     
+[69/131] DVSDTA.RMAPPF           | 39           | 39         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[70/131] DVSDTA.LNAMPF           | 6            | 6          | LNAM,CHDRNUM,CHDRCOY         |                              | VIRTUAL PK     
+[71/131] DVSDTA.WCARPF           | 18           | 18         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[72/131] DVSDTA.RHULPF           | 48           | 48         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[73/131] DVSDTA.SCTXPF           | 10           | 10         | JOB_NAME,SCDTLNE,SEQNUMB,... |                              | VIRTUAL PK     
+[74/131] DVSDTA.RIINPF           | 21           | 21         | TRANNO,DTEEFF,CHDRNUM,CHD... |                              | VIRTUAL PK     
+[75/131] DVSDTA.SSCAPF           | 16           | 16         | SEQNO,SNO,TRANNO,DTEEFF,V... |                              | VIRTUAL PK     
+[76/131] DVSDTA.SBONPF           | 21           | 21         | TRANNO,SNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[77/131] DVSDTA.SINTPF           | 19           | 19         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[78/131] DVSDTA.SCADPF           | 16           | 16         | DISPLAY_SEQ,SNO,TRANNO,DT... |                              | VIRTUAL PK     
+[79/131] DVSDTA.TPDTPF           | 26           | 26         | CLNTSEQ,CLAIM,CLMCOY,CLMPFX  |                              | VIRTUAL PK     
+[80/131] DVSDTA.VATSPF           | 53           | 53         | PRTFLG,TRANNO,CHDRNUM,VDO... |                              | VIRTUAL PK     
+[81/131] DVSDTA.SEETPF           | 19           | 19         | SNO,JOINSEQ,DTEEFF,TRANNO... |                              | VIRTUAL PK     
+[82/131] DVSDTA.WPINPF           | 23           | 23         | SEQNOGP,TRANNO,DTEEFF,RSK... |                              | VIRTUAL PK     
+[83/131] DVSDTA.MONEPF           | 39           | 39         | DTEEFF,VALID_FLAG,TRANNO,... |                              | VIRTUAL PK     
+[84/131] DVSDTA.PTXTPF           | 14           | 14         | SEQNBR,TRANNO,DTEEFF,ENTT... |                              | VIRTUAL PK     
+[85/131] DVSDTA.RBONPF           | 69           | 69         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[86/131] DVSDTA.RFACPF           | 33           | 33         | SEQNO,TRANNO,VALID_FLAG,R... |                              | VIRTUAL PK     
+[87/131] DVSDTA.RPRMPF           | 58           | 58         | SEQNO,CEDTYP,PREMCL,TRANN... |                              | VIRTUAL PK     
+[88/131] DVSDTA.ITEMPF           | 14           | 14         | ITMTO,ITMFRM,VALIDFLAG,IT... |                              | VIRTUAL PK     
+[89/131] DVSDTA.IPATPF           | 15           | 15         | ITNO,CLAIM,CLMCOY,CLMPFX     |                              | VIRTUAL PK     
+[90/131] DVSDTA.SLIAPF           | 14           | 14         | TRANNO,SNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[91/131] DVSDTA.SARIPF           | 20           | 20         | SNO,TRANNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[92/131] DVSDTA.RIARPF           | 39           | 39         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[93/131] DVSDTA.SHULPF           | 22           | 22         | TRANNO,SNO,DTEEFF,VALID_F... |                              | VIRTUAL PK     
+[94/131] DVSDTA.STCKPF           | 24           | 24         | STICKNO                      |                              | VIRTUAL PK     
+[95/131] DVSDTA.PREQPF           | 37           | 37         | EFFDATE,GLCODE,RLDGACCT,J... |                              | VIRTUAL PK     
+[96/131] DVSDTA.RWSCPF           | 36           | 36         | DTEEFF,TRANNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[97/131] DVSDTA.RCGOPF           | 68           | 68         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[98/131] DVSDTA.RINSPF           | 64           | 64         | ACCNUM,TRANNO,INSTFROM,VA... |                              | VIRTUAL PK     
+[99/131] DVSDTA.VACMPF           | 38           | 38         | VSSL,VCOY,VPFX               |                              | VIRTUAL PK     
+[100/131] DVSDTA.PYADPF          | 10           | 10         | RDOCNUM,RDOCCOY,RDOCPFX      |                              | VIRTUAL PK     
+[101/131] DVSDTA.REETPF          | 41           | 41         | DTEEFF,TRANNO,VALID_FLAG,... |                              | VIRTUAL PK     
+[102/131] DVSDTA.RPMTPF          | 148          | 148        | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[103/131] DVSDTA.PREMPF          | 101          | 101        | CRDATE,PREMCL,TRANNO,DTEE... |                              | VIRTUAL PK     
+[104/131] DVSDTA.VOYGPF          | 27           | 26         | RRN                          |                              | VIRTUAL PK (RRN)
+[105/131] DVSDTA.RTRNPF          | 54           | 53         | RRN                          |                              | VIRTUAL PK (RRN)
+[106/131] DVSDTA.TRTPPF          | 41           | 41         | BACC,BCOY,BPFX,PACC,PCOY,... |                              | VIRTUAL PK     
+[107/131] DVSDTA.CLEXPF          | 16           | 16         | CLNTNUM,CLNTCOY,CLNTPFX      |                              | VIRTUAL PK     
+[108/131] DVSDTA.TRTYPF          | 79           | 79         | TACC,TRCOY,TPFX              |                              | VIRTUAL PK     
+[109/131] DVSDTA.WDEDPF          | 16           | 16         | SEQNO,SNO,TRANNO,DTEEFF,V... |                              | VIRTUAL PK     
+[110/131] DVSDTA.ZTRNPF          | 117          | 116        | RRN                          |                              | VIRTUAL PK (RRN)
+[111/131] DVSDTA.TRTBPF          | 11           | 11         | BACC,BCOY,BPFX,TACC,TRCOY... |                              | VIRTUAL PK     
+[112/131] DVSDTA.VATHPF          | 44           | 43         | RRN                          |                              | VIRTUAL PK (RRN)
+[113/131] DVSDTA.RBNKPF          | 22           | 21         | RRN                          |                              | VIRTUAL PK (RRN)
+[114/131] DVSDTA.CLBAPF          | 28           | 28         | BANKACCKEY,BANKKEY,CLNTNUM   |                              | VIRTUAL PK     
+[115/131] DVSDTA.VATPPF          | 31           | 31         | TRANS_CODE,TRANSEQ,RDOCNU... |                              | VIRTUAL PK     
+[116/131] DVSDTA.WTSQPF          | 10           | 9          | RRN                          |                              | VIRTUAL PK (RRN)
+[117/131] DVSDTA.AGMEPF          | 10           | 9          | RRN                          |                              | VIRTUAL PK (RRN)
+[118/131] DVSDTA.BATCPF          | 80           | 79         | RRN                          |                              | VIRTUAL PK (RRN)
+[119/131] DVSDTA.CWSCPF          | 26           | 25         | RRN                          |                              | VIRTUAL PK (RRN)
+[120/131] DVSDTA.SWSCPF          | 21           | 21         | SNO,TRANNO,RSKNO,CHDRNO      |                              | VIRTUAL PK     
+[121/131] DVSDTA.SARRPF          | 14           | 13         | RRN                          |                              | VIRTUAL PK (RRN)
+[122/131] DVSDTA.ZADDPF          | 10           | 10         | TRANNO,CHDRNO                |                              | VIRTUAL PK     
+[123/131] DVSDTA.VATAPF          | 15           | 14         | RRN                          |                              | VIRTUAL PK (RRN)
+[124/131] DVSDTA.ZRPMPF          | 16           | 16         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[125/131] DVSDTA.ZEVIPF          | 41           | 41         | TRANNO,DTEEFF,VALID_FLAG,... |                              | VIRTUAL PK     
+[126/131] DVSDTA.USRDPF          | 17           | 16         | RRN                          |                              | VIRTUAL PK (RRN)
+[127/131] DVSDTA.AGOAPF          | 12           | 11         | RRN                          |                              | VIRTUAL PK (RRN)
+[128/131] DVSDTA.ENRLPF          | 15           | 14         | RRN                          |                              | VIRTUAL PK (RRN)
+[129/131] DVSDTA.ZENDPF          | 13           | 13         | DTEEFF,SEQNOEN,TRANNO,VAL... |                              | VIRTUAL PK     
+[130/131] DVSDTA.WTAXPF          | 28           | 27         | RRN                          |                              | VIRTUAL PK (RRN)
+[131/131] DVSDTA.LETCPF          | 26           | 25         | RRN                          |                              | VIRTUAL PK (RRN)
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Execution Summary:
+  - Active Workers: 10 parallel threads
+  - Total Time: 5.72 seconds
+

@@ -1,0 +1,43 @@
+Loaded configurations from: db_config.json
+========================================================================
+METADATA SOURCE INITIALIZATION (Version: v1.1-RRN-PK-Col)
+------------------------------------------------------------------------
+Source Type: MSSQL
+MSSQL Connection: jdbc:sqlserver://192.168.2.205;databaseName=SynitiMetadate;user=sa;Password=******;encrypt=false;trustServerCertificate=true;
+Log File Path: rrnout4_after.txt
+========================================================================
+
+Skip querying attached journal receiver.
+
+2. EXAMINING TABLES...
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+Table Name                       | Src Max RRN  | Tgt Max RRN  | Active Rows  | Deleted Rows | REUSEDLT   | Tgt PK Col      | Sync Status    
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+[1/16] DVSDTA.WTSQPF             | 194          | 194          | 194          | 0            | NO         | RRN             | MATCH          
+[2/16] DVSDTA.CWSCPF             | 10           | 10           | 8            | 2            | NO         | RRN             | MATCH          
+[3/16] DVSDTA.VOYGPF             | 264677       | 264677       | 264677       | 0            | NO         | RRN             | MATCH          
+[4/16] DVSDTA.AGMEPF             | 0            | 0            | 0            | 0            | NO         | RRN             | MATCH          
+[5/16] DVSDTA.SARRPF             | 0            | 0            | 0            | 0            | NO         | RRN             | MATCH          
+[6/16] DVSDTA.VATHPF             | 18832        | 18832        | 18832        | 0            | NO         | RRN             | MATCH          
+[7/16] DVSDTA.RBNKPF             | 682091       | 682091       | 682090       | 1            | NO         | RRNKEY          | MATCH          
+[8/16] DVSDTA.LETCPF             | 0            | 0            | 0            | 0            | NO         | RRN             | MATCH          
+[9/16] DVSDTA.USRDPF             | 3092         | 3086         | 3092         | 0            | NO         | RRN             | MISMATCH (RRN) 
+[10/16] DVSDTA.ENRLPF            | 0            | 0            | 0            | 0            | NO         | RRN             | MATCH          
+[11/16] DVSDTA.AGOAPF            | 0            | 0            | 0            | 0            | NO         | RRN             | MATCH          
+[12/16] DVSDTA.VATAPF            | 69916        | 69916        | 69916        | 0            | NO         | RRN             | MATCH          
+[13/16] DVSDTA.WTAXPF            | 230973       | 230973       | 230973       | 0            | NO         | RRN             | MATCH          
+[14/16] DVSDTA.BATCPF            | 9719466      | 9719466      | 2783437      | 6936030      | NO         | RRN             | MATCH          
+[15/16] DVSDTA.RTRNPF            | 55765172     | 55765172     | 55764845     | 327          | NO         | RRNKEY          | MATCH          
+[16/16] DVSDTA.ZTRNPF            | 64212675     | 64212675     | 64187892     | 24783        | NO         | RRNKEY          | MATCH          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Execution Summary:
+  - Active Workers: 10 parallel threads
+  - Total Time: 18.27 seconds
+
+RRN Details & Layout Explanation:
+  - Active Rows (NUMBER_ROWS): Count of currently active records residing in physical storage.
+  - Deleted Rows (NUMBER_DELETED_ROWS): Count of deleted record slots/holes occupying RRN positions.
+  - REUSEDLT: Indicates if the table reuses deleted record slots. Must be NO to preserve RRN.
+  - Note: Active + Deleted may exceed Max RRN if deleted slots exist at the end of the file or REUSEDLT is YES.
+
