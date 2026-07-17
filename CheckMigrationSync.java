@@ -385,6 +385,16 @@ public class CheckMigrationSync {
             }
         }
         
+        String srcDbType = DbConnectionManager.getSourceType();
+        if (rrnMode && !"AS400".equalsIgnoreCase(srcDbType)) {
+            System.err.println("Error: The --rrn option is only supported when the source database type is AS400.");
+            return;
+        }
+        if (seqMode && !"AS400".equalsIgnoreCase(srcDbType)) {
+            System.err.println("Error: The --seq option is only supported when the source database type is AS400.");
+            return;
+        }
+        
         if (testConnectionMode) {
             testConnections(hostIP, user, password, sourceType, xmlPath, sqlCePath, mssqlConnStr, tgHost, tgDb, tgUser, tgPass, debug);
             return;
