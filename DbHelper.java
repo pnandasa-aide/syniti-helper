@@ -191,13 +191,13 @@ public class DbHelper {
                 if (i + 1 < args.length && !args[i + 1].startsWith("-")) {
                     table = args[++i];
                 }
-            } else if (args[i].equals("--mssql-exec") && i + 1 < args.length) {
+            } else if ((args[i].equals("--mssql-exec") || args[i].equals("--exec")) && i + 1 < args.length) {
                 command = "mssql-exec";
                 mssqlSql = args[++i];
-            } else if (args[i].equals("--mssql-query") && i + 1 < args.length) {
+            } else if ((args[i].equals("--mssql-query") || args[i].equals("--query")) && i + 1 < args.length) {
                 command = "mssql-query";
                 mssqlSql = args[++i];
-            } else if (args[i].equals("--mssql-target")) {
+            } else if (args[i].equals("--mssql-target") || args[i].equals("--target")) {
                 mssqlTarget = true;
             } else if (args[i].equals("--config") && i + 1 < args.length) {
                 configPath = args[++i];
@@ -240,6 +240,24 @@ public class DbHelper {
 
         if (journalLib.isEmpty()) {
             journalLib = library;
+        }
+
+        // Validate command compatibility with the database type
+        String activeDbType = mssqlTarget ? DbConnectionManager.getTargetType() : DbConnectionManager.getSourceType();
+        if (activeDbType == null) activeDbType = "";
+        
+        boolean isAS400Only = "show-journal".equals(command) ||
+                              "enable-journal".equals(command) ||
+                              "disable-journal".equals(command) ||
+                              "query-journal".equals(command) ||
+                              "list-reusedlt".equals(command) ||
+                              "disable-reusedlt".equals(command) ||
+                              "list-tables".equals(command) ||
+                              "show-table".equals(command);
+                              
+        if (isAS400Only && !"AS400".equalsIgnoreCase(activeDbType)) {
+            System.err.println("Error: The command '" + command + "' is only supported on AS400 databases. Currently connected database type: " + activeDbType);
+            return;
         }
 
         if ("mssql-exec".equals(command)) {
@@ -689,42 +707,78 @@ public class DbHelper {
 
         System.out.println("Running mockup " + operation + " (Dry Run: " + dryRun + ") for " + rowsCount + " rows on " + libUpper + "." + tblUpper);
 
-        // Fetch structure to guide generator
-        String sql;
-        if (mssqlTarget) {
-            sql = "SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH AS LENGTH, NUMERIC_SCALE, " +
-                  "COLUMNPROPERTY(object_id(TABLE_SCHEMA + '.' + TABLE_NAME), COLUMN_NAME, 'IsIdentity') AS IS_IDENTITY " +
-                  "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? ORDER BY ORDINAL_POSITION";
-        } else {
-            sql = "SELECT COLUMN_NAME, DATA_TYPE, LENGTH, NUMERIC_SCALE, IS_IDENTITY, IDENTITY_GENERATION FROM QSYS2.SYSCOLUMNS " +
-                  "WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? ORDER BY ORDINAL_POSITION";
-        }
-        PreparedStatement stmt = conn.prepareStatement(sql);
-        stmt.setString(1, libUpper);
-        stmt.setString(2, tblUpper);
-        ResultSet rs = stmt.executeQuery();
+        String dbType = mssqlTarget ? DbConnectionManager.getTargetType() : DbConnectionManager.getSourceType();
+        if (dbType == null) dbType = "";
 
-        Map<String, String[]> columnSchema = new LinkedHashMap<>();
-        while (rs.next()) {
-            boolean isId = false;
-            if (mssqlTarget) {
-                isId = rs.getInt("IS_IDENTITY") == 1;
-            } else {
-                String isIdentity = getSafeString(rs, "IS_IDENTITY");
-                String identityGen = getSafeString(rs, "IDENTITY_GENERATION");
-                isId = isIdentity.equalsIgnoreCase("YES") && identityGen.equalsIgnoreCase("ALWAYS");
+        java.sql.DatabaseMetaData metaData = conn.getMetaData();
+
+        // 1. Query PK columns dynamically
+        List<String> pks = new ArrayList<>();
+        try (ResultSet pkRs = metaData.getPrimaryKeys(null, libUpper, tblUpper)) {
+            while (pkRs.next()) {
+                pks.add(pkRs.getString("COLUMN_NAME").trim());
             }
-            if (isId) {
-                continue; // Skip always generated identity columns
-            }
-            columnSchema.put(rs.getString("COLUMN_NAME").trim(), new String[]{
-                rs.getString("DATA_TYPE").trim(),
-                String.valueOf(rs.getInt("LENGTH")),
-                String.valueOf(rs.getInt("NUMERIC_SCALE"))
-            });
+        } catch (Exception ex) {}
+
+        if (pks.isEmpty()) {
+            try (ResultSet pkRs = metaData.getPrimaryKeys(null, libUpper.toUpperCase(), tblUpper.toUpperCase())) {
+                while (pkRs.next()) {
+                    pks.add(pkRs.getString("COLUMN_NAME").trim());
+                }
+            } catch (Exception ex) {}
         }
-        rs.close();
-        stmt.close();
+
+        // 2. Fetch column structure dynamically
+        Map<String, String[]> columnSchema = new LinkedHashMap<>();
+        boolean foundColumns = false;
+        try (ResultSet rs = metaData.getColumns(null, libUpper, tblUpper, null)) {
+            while (rs.next()) {
+                foundColumns = true;
+                String colName = rs.getString("COLUMN_NAME").trim();
+                String dataType = rs.getString("TYPE_NAME").trim();
+                int size = rs.getInt("COLUMN_SIZE");
+                int scale = rs.getInt("DECIMAL_DIGITS");
+                String isAutoIncrement = "";
+                try {
+                    isAutoIncrement = rs.getString("IS_AUTOINCREMENT");
+                } catch (Exception ex) {}
+
+                boolean isId = "YES".equalsIgnoreCase(isAutoIncrement);
+                if (isId) {
+                    continue; // Skip generated identity columns
+                }
+                columnSchema.put(colName, new String[]{
+                    dataType,
+                    String.valueOf(size),
+                    String.valueOf(scale)
+                });
+            }
+        } catch (Exception ex) {}
+
+        if (!foundColumns) {
+            try (ResultSet rs = metaData.getColumns(null, libUpper.toUpperCase(), tblUpper.toUpperCase(), null)) {
+                while (rs.next()) {
+                    String colName = rs.getString("COLUMN_NAME").trim();
+                    String dataType = rs.getString("TYPE_NAME").trim();
+                    int size = rs.getInt("COLUMN_SIZE");
+                    int scale = rs.getInt("DECIMAL_DIGITS");
+                    String isAutoIncrement = "";
+                    try {
+                        isAutoIncrement = rs.getString("IS_AUTOINCREMENT");
+                    } catch (Exception ex) {}
+
+                    boolean isId = "YES".equalsIgnoreCase(isAutoIncrement);
+                    if (isId) {
+                        continue;
+                    }
+                    columnSchema.put(colName, new String[]{
+                        dataType,
+                        String.valueOf(size),
+                        String.valueOf(scale)
+                    });
+                }
+            } catch (Exception ex) {}
+        }
 
         if (columnSchema.isEmpty()) {
             System.out.println("Error: Table not found or has no columns.");
@@ -734,35 +788,18 @@ public class DbHelper {
         List<String> colsList = new ArrayList<>(columnSchema.keySet());
         Random rand = new Random();
 
-        // Query PK columns
-        List<String> pks = new ArrayList<>();
-        String pkSql;
-        if (mssqlTarget) {
-            pkSql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE " +
-                    "WHERE OBJECTPROPERTY(OBJECT_ID(CONSTRAINT_SCHEMA + '.' + CONSTRAINT_NAME), 'IsPrimaryKey') = 1 " +
-                    "AND TABLE_SCHEMA = ? AND TABLE_NAME = ? " +
-                    "ORDER BY ORDINAL_POSITION";
-        } else {
-            pkSql = "SELECT COLUMN_NAME FROM QSYS2.SYSKEYCST WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? ORDER BY ORDINAL_POSITION";
-        }
-        PreparedStatement pkStmt = conn.prepareStatement(pkSql);
-        pkStmt.setString(1, libUpper);
-        pkStmt.setString(2, tblUpper);
-        ResultSet pkRs = pkStmt.executeQuery();
-        while (pkRs.next()) {
-            pks.add(pkRs.getString("COLUMN_NAME").trim());
-        }
-        pkRs.close();
-        pkStmt.close();
-
         boolean useRrn = pks.isEmpty();
+        if (useRrn && !"AS400".equalsIgnoreCase(dbType)) {
+            System.out.println("Error: Table has no primary keys and database type is not AS400. RRN fallback is not supported on " + dbType);
+            return;
+        }
 
         if (operation.equals("INSERT")) {
             insertMockData(conn, libUpper, tblUpper, rowsCount, columnSchema, colsList, rand, dryRun);
         } else if (operation.equals("UPDATE")) {
-            updateMockData(conn, libUpper, tblUpper, rowsCount, columnSchema, colsList, pks, useRrn, rand, dryRun, mssqlTarget);
+            updateMockData(conn, libUpper, tblUpper, rowsCount, columnSchema, colsList, pks, useRrn, rand, dryRun, dbType);
         } else if (operation.equals("DELETE")) {
-            deleteMockData(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dryRun, mssqlTarget);
+            deleteMockData(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dryRun, dbType);
         } else if (operation.equals("MIXED")) {
             int ins = rowsCount / 3;
             int upd = rowsCount / 3;
@@ -772,10 +809,10 @@ public class DbHelper {
                 insertMockData(conn, libUpper, tblUpper, ins, columnSchema, colsList, rand, dryRun);
             }
             if (upd > 0) {
-                updateMockData(conn, libUpper, tblUpper, upd, columnSchema, colsList, pks, useRrn, rand, dryRun, mssqlTarget);
+                updateMockData(conn, libUpper, tblUpper, upd, columnSchema, colsList, pks, useRrn, rand, dryRun, dbType);
             }
             if (del > 0) {
-                deleteMockData(conn, libUpper, tblUpper, del, pks, useRrn, dryRun, mssqlTarget);
+                deleteMockData(conn, libUpper, tblUpper, del, pks, useRrn, dryRun, dbType);
             }
         }
     }
@@ -830,7 +867,7 @@ public class DbHelper {
         }
     }
 
-    private static void updateMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, Map<String, String[]> columnSchema, List<String> colsList, List<String> pks, boolean useRrn, Random rand, boolean dryRun, boolean mssqlTarget) throws Exception {
+    private static void updateMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, Map<String, String[]> columnSchema, List<String> colsList, List<String> pks, boolean useRrn, Random rand, boolean dryRun, String dbType) throws Exception {
         List<String> nonPkCols = new ArrayList<>();
         for (String col : colsList) {
             if (!pks.contains(col)) {
@@ -842,7 +879,7 @@ public class DbHelper {
             return;
         }
 
-        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, mssqlTarget);
+        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dbType);
         if (existingRows.isEmpty()) {
             System.out.println("Warning: No existing rows found in table to update.");
             return;
@@ -851,7 +888,7 @@ public class DbHelper {
         if (dryRun) {
             for (Map<String, Object> rowMap : existingRows) {
                 StringBuilder drySql = new StringBuilder("UPDATE ").append(libUpper).append(".").append(tblUpper);
-                if (useRrn && !mssqlTarget) {
+                if (useRrn && "AS400".equalsIgnoreCase(dbType)) {
                     drySql.append(" A");
                 }
                 drySql.append(" SET ");
@@ -864,10 +901,10 @@ public class DbHelper {
                 }
                 drySql.append(" WHERE ");
                 if (useRrn) {
-                    if (mssqlTarget) {
-                        drySql.append("RRN = ").append(rowMap.get("RRN_VAL"));
-                    } else {
+                    if ("AS400".equalsIgnoreCase(dbType)) {
                         drySql.append("RRN(A) = ").append(rowMap.get("RRN_VAL"));
+                    } else {
+                        drySql.append("RRN = ").append(rowMap.get("RRN_VAL"));
                     }
                 } else {
                     for (int i = 0; i < pks.size(); i++) {
@@ -881,7 +918,7 @@ public class DbHelper {
             }
         } else {
             StringBuilder updateSql = new StringBuilder("UPDATE ").append(libUpper).append(".").append(tblUpper);
-            if (useRrn && !mssqlTarget) {
+            if (useRrn && "AS400".equalsIgnoreCase(dbType)) {
                 updateSql.append(" A");
             }
             updateSql.append(" SET ");
@@ -891,10 +928,10 @@ public class DbHelper {
             }
             updateSql.append(" WHERE ");
             if (useRrn) {
-                if (mssqlTarget) {
-                    updateSql.append("RRN = ?");
-                } else {
+                if ("AS400".equalsIgnoreCase(dbType)) {
                     updateSql.append("RRN(A) = ?");
+                } else {
+                    updateSql.append("RRN = ?");
                 }
             } else {
                 for (int i = 0; i < pks.size(); i++) {
@@ -926,8 +963,8 @@ public class DbHelper {
         }
     }
 
-    private static void deleteMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, boolean dryRun, boolean mssqlTarget) throws Exception {
-        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, mssqlTarget);
+    private static void deleteMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, boolean dryRun, String dbType) throws Exception {
+        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dbType);
         if (existingRows.isEmpty()) {
             System.out.println("Warning: No existing rows found in table to delete.");
             return;
@@ -937,10 +974,10 @@ public class DbHelper {
             for (Map<String, Object> rowMap : existingRows) {
                 StringBuilder drySql = new StringBuilder("DELETE FROM ").append(libUpper).append(".").append(tblUpper);
                 if (useRrn) {
-                    if (mssqlTarget) {
-                        drySql.append(" WHERE RRN = ").append(rowMap.get("RRN_VAL"));
-                    } else {
+                    if ("AS400".equalsIgnoreCase(dbType)) {
                         drySql.append(" A WHERE RRN(A) = ").append(rowMap.get("RRN_VAL"));
+                    } else {
+                        drySql.append(" WHERE RRN = ").append(rowMap.get("RRN_VAL"));
                     }
                 } else {
                     drySql.append(" WHERE ");
@@ -956,10 +993,10 @@ public class DbHelper {
         } else {
             StringBuilder deleteSql = new StringBuilder("DELETE FROM ").append(libUpper).append(".").append(tblUpper);
             if (useRrn) {
-                if (mssqlTarget) {
-                    deleteSql.append(" WHERE RRN = ?");
-                } else {
+                if ("AS400".equalsIgnoreCase(dbType)) {
                     deleteSql.append(" A WHERE RRN(A) = ?");
+                } else {
+                    deleteSql.append(" WHERE RRN = ?");
                 }
             } else {
                 deleteSql.append(" WHERE ");
@@ -987,35 +1024,42 @@ public class DbHelper {
         }
     }
 
-    private static List<Map<String, Object>> fetchExistingRows(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, boolean mssqlTarget) throws Exception {
+    private static List<Map<String, Object>> fetchExistingRows(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, String dbType) throws Exception {
         List<Map<String, Object>> existingRows = new ArrayList<>();
         StringBuilder selectSql = new StringBuilder();
-        if (mssqlTarget) {
-            selectSql.append("SELECT TOP ").append(rowsCount).append(" ");
-            if (useRrn) {
-                selectSql.append("RRN AS RRN_VAL");
+        
+        StringBuilder colsSb = new StringBuilder();
+        if (useRrn) {
+            if ("AS400".equalsIgnoreCase(dbType)) {
+                colsSb.append("RRN(A) AS RRN_VAL");
             } else {
-                for (int i = 0; i < pks.size(); i++) {
-                    if (i > 0) selectSql.append(", ");
-                    selectSql.append(pks.get(i));
-                }
+                colsSb.append("RRN AS RRN_VAL");
             }
-            selectSql.append(" FROM ").append(libUpper).append(".").append(tblUpper);
         } else {
-            selectSql.append("SELECT ");
-            if (useRrn) {
-                selectSql.append("RRN(A) AS RRN_VAL");
-            } else {
-                for (int i = 0; i < pks.size(); i++) {
-                    if (i > 0) selectSql.append(", ");
-                    selectSql.append(pks.get(i));
-                }
+            for (int i = 0; i < pks.size(); i++) {
+                if (i > 0) colsSb.append(", ");
+                colsSb.append(pks.get(i));
             }
-            selectSql.append(" FROM ").append(libUpper).append(".").append(tblUpper);
+        }
+
+        if ("MSSQL".equalsIgnoreCase(dbType)) {
+            selectSql.append("SELECT TOP ").append(rowsCount).append(" ").append(colsSb)
+                     .append(" FROM ").append(libUpper).append(".").append(tblUpper);
+        } else if ("AS400".equalsIgnoreCase(dbType)) {
+            selectSql.append("SELECT ").append(colsSb)
+                     .append(" FROM ").append(libUpper).append(".").append(tblUpper);
             if (useRrn) {
                 selectSql.append(" A");
             }
             selectSql.append(" FETCH FIRST ").append(rowsCount).append(" ROWS ONLY");
+        } else if ("ORACLE".equalsIgnoreCase(dbType)) {
+            selectSql.append("SELECT ").append(colsSb)
+                     .append(" FROM ").append(libUpper).append(".").append(tblUpper)
+                     .append(" FETCH FIRST ").append(rowsCount).append(" ROWS ONLY");
+        } else {
+            selectSql.append("SELECT ").append(colsSb)
+                     .append(" FROM ").append(libUpper).append(".").append(tblUpper)
+                     .append(" LIMIT ").append(rowsCount);
         }
 
         Statement selStmt = conn.createStatement();
@@ -1379,31 +1423,31 @@ public class DbHelper {
     }
 
     private static void printHelp() {
-        System.out.println("DbHelper - AS400 DB Utilities Helper Tool");
+        System.out.println("DbHelper - Dynamic Database Utilities Helper Tool");
         System.out.println("Usage:");
         System.out.println("  java DbHelper [command] [options]");
         System.out.println();
         System.out.println("Commands & Options:");
-        System.out.println("  --list-tables <library>                      List all physical tables in library.");
-        System.out.println("  --show-table <library>.<table_name>          Show detailed schema structured DDL.");
+        System.out.println("  --list-tables <library>                      List all physical tables in library (AS400 only).");
+        System.out.println("  --show-table <library>.<table_name>          Show detailed schema structured DDL (AS400 only).");
         System.out.println("    [--output-ddl <file_path>]                 (Optional) Write table DDL output to a file.");
         System.out.println("  --create-table --ddl-file <file_path>        Create a table from a DDL SQL file.");
-        System.out.println("  --show-journal <library>[.<table_name>]      Show journal/receiver info.");
-        System.out.println("  --enable-journal <library>.<table_name>      Enable journal (STRJRNPF) on a table.");
+        System.out.println("  --show-journal <library>[.<table_name>]      Show journal/receiver info (AS400 only).");
+        System.out.println("  --enable-journal <library>.<table_name>      Enable journal (STRJRNPF) on a table (AS400 only).");
         System.out.println("    [--create-receiver-jrn]                    Auto-create receiver/journal if missing.");
         System.out.println("    [-j <jrn_name>] [--jrnlib <jrn_lib>]       Custom journal name/lib (default: QSQJRN).");
         System.out.println("    [--receiver <rcv_name>]                    Custom receiver name (default: QSQJRN0001).");
-        System.out.println("  --disable-journal <library>.<table_name>     Disable journal (ENDJRNPF) on a table.");
-        System.out.println("  --query-journal <library>.<journal_name>     Query top journal entries (ordered by descending sequence).");
+        System.out.println("  --disable-journal <library>.<table_name>     Disable journal (ENDJRNPF) on a table (AS400 only).");
+        System.out.println("  --query-journal <library>.<journal_name>     Query top journal entries (ordered by descending sequence, AS400 only).");
         System.out.println("    [--limit <N>]                              (Optional) Max entries to return (default: 10).");
-    System.out.println("  --mock-data <library>.<table_name> --rows <N> Insert N rows of mockup data into a table.");
-    System.out.println("    [--operation <INSERT|UPDATE|DELETE|MIXED>] Type of mockup operation (default: INSERT; MIXED runs all 3).");
-    System.out.println("    [--dry-run]                                Print generated SQL statements without inserting.");
-    System.out.println("    [--mssql-target]                           Run mock-data operation against Target MSSQL instead of AS400.");
-        System.out.println("  --list-reusedlt <library>                    List all physical tables and their REUSEDLT status (*YES/*NO).");
-        System.out.println("  --disable-reusedlt <library> [table]         Disable REUSEDLT (set to *NO) for a specific table or all tables with *YES.");
-        System.out.println("  --mssql-exec \"<sql_command>\"                 Execute an UPDATE, INSERT, or DELETE command on the Target MSSQL database.");
-        System.out.println("  --mssql-query \"<sql_query>\"                   Query columns and records from the Target MSSQL database.");
+        System.out.println("  --mock-data <library>.<table_name> --rows <N> Insert N rows of mockup data into a table.");
+        System.out.println("    [--operation <INSERT|UPDATE|DELETE|MIXED>] Type of mockup operation (default: INSERT; MIXED runs all 3).");
+        System.out.println("    [--dry-run]                                Print generated SQL statements without inserting.");
+        System.out.println("    [--target], [--mssql-target]               Run mock-data operation against Target database instead of Source.");
+        System.out.println("  --list-reusedlt <library>                    List all physical tables and their REUSEDLT status (AS400 only).");
+        System.out.println("  --disable-reusedlt <library> [table]         Disable REUSEDLT (set to *NO) for a specific table or all tables (AS400 only).");
+        System.out.println("  --exec \"<sql_command>\", --mssql-exec         Execute an UPDATE, INSERT, or DELETE command on the Target database.");
+        System.out.println("  --query \"<sql_query>\", --mssql-query        Query columns and records from the Target database.");
         System.out.println();
         System.out.println("General Options:");
         System.out.println("  --config <path>                              Path to config JSON file (default: db_config.json).");
