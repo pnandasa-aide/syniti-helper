@@ -1087,7 +1087,7 @@ public class CheckMigrationSync {
         } else if (finalShowCount) {
             tableDivider = "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
             System.out.println(tableDivider);
-            System.out.printf("%-60s | %-12s | %-12s | %-10s | %-15s | %-19s | %-15s\n", "Source Table (Tgt Path)", "Src Count", "Tgt Count", "Diff Count", "Last Tx Seq", "Last Tx Time", "Sync Status");
+            System.out.printf("%-60s | %-12s | %-12s | %-10s | %-15s | %-19s | %-15s\n", "Source Table (Tgt Path)", "Src Count", "Tgt Count", "Diff Count", "Last Tx Seq", "Last Tx Time", "Count Status");
             System.out.println(tableDivider);
         } else if (finalRrnMode) {
             tableDivider = "--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
