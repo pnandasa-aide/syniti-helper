@@ -1097,7 +1097,7 @@ public class CheckMigrationSync {
         } else if (finalSeqMode) {
             tableDivider = "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
             System.out.println(tableDivider);
-            System.out.printf("%-60s | %-15s | %-15s | %-19s | %-15s | %-20s | %-15s\n", "Source Table (Tgt Path)", "Current Seq", "Meta Checkpoint", "Checkpoint Time", "Last Record Seq", "Journal (Receiver)", "Sync Status");
+            System.out.printf("%-60s | %-15s | %-15s | %-19s | %-15s | %-20s | %-15s\n", "Source Table (Tgt Path)", "Current Seq", "Meta Checkpoint", "Checkpoint Time", "Last Record Seq", "Journal (Receiver)", "Seq Status");
             System.out.println(tableDivider);
         } else {
             tableDivider = "------------------------------------------------------------------------------------------------------------------------------------------------";
