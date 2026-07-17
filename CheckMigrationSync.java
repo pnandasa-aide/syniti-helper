@@ -1085,9 +1085,9 @@ public class CheckMigrationSync {
             System.out.printf("%-60s | %-20s | %-20s | %-20s | %-20s | %-20s\n", "Source Table (Tgt Path)", "Source DB PK", "Meta Src PK", "Meta Tgt PK", "Target DB PK", "PK Match Status");
             System.out.println(tableDivider);
         } else if (finalShowCount) {
-            tableDivider = "------------------------------------------------------------------------------------------------------------------------------------------------";
+            tableDivider = "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
             System.out.println(tableDivider);
-            System.out.printf("%-60s | %-12s | %-12s | %-15s | %-15s | %-12s | %-15s\n", "Source Table (Tgt Path)", "Src Max RRN", "Tgt Max RRN", "Src Row Count", "Tgt Row Count", "Diff Count", "Sync Status");
+            System.out.printf("%-60s | %-12s | %-12s | %-10s | %-15s | %-19s | %-15s\n", "Source Table (Tgt Path)", "Src Count", "Tgt Count", "Diff Count", "Last Tx Seq", "Last Tx Time", "Sync Status");
             System.out.println(tableDivider);
         } else if (finalRrnMode) {
             tableDivider = "--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
@@ -2412,13 +2412,13 @@ public class CheckMigrationSync {
                     } else if (finalShowCount) {
                         boolean hasCounts = (ti.srcRowCount != -1 && ti.tgtRowCount != -1);
                         long diffCount = hasCounts ? (ti.srcRowCount - ti.tgtRowCount) : 0;
-                        System.out.printf("%-60s | %-12s | %-12s | %-15s | %-15s | %-12s | %-15s\n", 
+                        System.out.printf("%-60s | %-12s | %-12s | %-10s | %-15s | %-19s | %-15s\n", 
                                           progressTable,
-                                          ti.srcMaxRrn == -1 ? "N/A" : String.valueOf(ti.srcMaxRrn), 
-                                          ti.tgtMaxRrn == -1 ? "N/A" : String.valueOf(ti.tgtMaxRrn), 
                                           ti.srcRowCount == -1 ? "N/A" : String.valueOf(ti.srcRowCount), 
                                           ti.tgtRowCount == -1 ? "N/A" : String.valueOf(ti.tgtRowCount), 
                                           !hasCounts ? "N/A" : String.valueOf(diffCount), 
+                                          ti.metaTxId <= 0 ? "N/A" : String.valueOf(ti.metaTxId),
+                                          ti.metaTxTS <= 0 ? "N/A" : formatDotNetTicks(ti.metaTxTS),
                                           ti.sampleStatus);
                     } else if (finalRrnMode) {
                         String tgtPkCol = "N/A";
