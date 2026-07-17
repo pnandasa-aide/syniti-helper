@@ -28,10 +28,10 @@ We provide a lightweight executable shell wrapper `./run_dbhelper.sh` to run the
 
 ## Configuration (`db_config.json`)
 
-`DbHelper` automatically reads connection details from the `AS400` block inside `db_config.json` in the current working directory:
+`DbHelper` automatically reads connection details from the `Source` block (falling back to the legacy `AS400` block) inside `db_config.json` in the current working directory:
 ```json
 {
-  "AS400": {
+  "Source": {
     "Host": "161.82.146.249",
     "User": "user001",
     "Password": "ENC:decryptedPasswordGoesHere"

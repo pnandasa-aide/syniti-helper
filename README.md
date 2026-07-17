@@ -95,26 +95,36 @@ The `CheckMigrationSync` verification tool relies extensively on aliases and the
 ## 4. Usage Guide
 
 ### Step 1: Configuration (`db_config.json`)
-Configure the credentials and metadata source in the shared config file:
+Configure the credentials and metadata source in the shared config file. The new generic structure supports dynamic database types:
 ```json
 {
-  "AS400": {
+  "Source": {
+    "Type": "AS400",
     "Host": "161.82.146.249",
+    "Port": "",
+    "Database": "",
+    "Schema": "TBLIBTST",
     "User": "user001",
     "Password": "your_password",
-    "DriverPath": "C:\\Program Files\\Syniti\\Data Replication V9\\Ritmo_i\\lib\\Sql400.dll"
+    "DriverClass": "com.ibm.as400.access.AS400JDBCDriver",
+    "JdbcUrl": "jdbc:as400://161.82.146.249;prompt=false"
+  },
+  "Target": {
+    "Type": "MSSQL",
+    "Host": "192.168.13.226",
+    "Port": "1433",
+    "Database": "synitidb",
+    "Schema": "dbo",
+    "User": "sa",
+    "Password": "your_password",
+    "DriverClass": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+    "JdbcUrl": "jdbc:sqlserver://192.168.13.226:1433;databaseName=synitidb;encrypt=false;trustServerCertificate=true;"
   },
   "Metadata": {
     "SourceType": "SQLCE",
     "XmlPath": "Metadata_20260702offline.xml",
     "SqlCePath": "C:\\Program Files\\Syniti\\Data Replication V9\\SQLServerCe\\metadata.sdf",
     "MssqlConnectionString": "Server=localhost;Database=SynitiMetadata;User ID=sa;Password=your_password;"
-  },
-  "TargetMSSQL": {
-    "Host": "192.168.13.226",
-    "Database": "synitidb",
-    "User": "sa",
-    "Password": "your_password"
   }
 }
 ```
