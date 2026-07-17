@@ -10,8 +10,6 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Base64;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -19,9 +17,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.crypto.Cipher;
-import javax.crypto.spec.SecretKeySpec;
-import java.security.Key;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
@@ -29,10 +24,6 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 public class ReconcileRrn {
-
-    private static final byte[] KEY_VAL = new byte[] {
-        'S', 'y', 'n', 'i', 't', 'i', 'V', 'e', 'r', 'i', 'f', 'y', 'K', 'e', 'y', '1'
-    };
 
     static class DualPrintStream extends java.io.PrintStream {
         private final java.io.PrintStream fileOut;
@@ -58,22 +49,6 @@ public class ReconcileRrn {
         public void flush() {
             super.flush();
             fileOut.flush();
-        }
-    }
-
-    private static String decryptPassword(String input) {
-        if (input == null || !input.startsWith("ENC:")) {
-            return input;
-        }
-        try {
-            String encryptedStr = input.substring(4);
-            Cipher cipher = Cipher.getInstance("AES");
-            Key key = new SecretKeySpec(KEY_VAL, "AES");
-            cipher.init(Cipher.DECRYPT_MODE, key);
-            byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(encryptedStr));
-            return new String(decryptedBytes, "UTF-8");
-        } catch (Exception e) {
-            return input;
         }
     }
 
@@ -162,67 +137,41 @@ public class ReconcileRrn {
 
         String hostIP = "";
         String user = "";
-        String password = "";
         String tgHost = "";
         String tgDb = "";
         String tgUser = "";
-        String tgPass = "";
         
         String sourceType = "";
         String xmlPath = "";
         String mssqlConnStr = "";
 
-        // Load configs
+        // Load configs using DbConnectionManager
         try {
-            File configFile = new File(configPath);
-            if (configFile.exists()) {
-                List<String> lines = Files.readAllLines(Paths.get(configPath));
-                Map<String, String> configMap = new HashMap<>();
-                String currentSection = "";
-                
-                for (String line : lines) {
-                    String trimmed = line.trim();
-                    if (trimmed.startsWith("\"AS400\"")) {
-                        currentSection = "AS400";
-                    } else if (trimmed.startsWith("\"Metadata\"")) {
-                        currentSection = "Metadata";
-                    } else if (trimmed.startsWith("\"TargetMSSQL\"")) {
-                        currentSection = "TargetMSSQL";
-                    }
-                    
-                    Pattern p = Pattern.compile("\"(\\w+)\"\\s*:\\s*\"([^\"]*)\"");
-                    Matcher m = p.matcher(trimmed);
-                    if (m.find()) {
-                        String key = m.group(1);
-                        String value = m.group(2);
-                        configMap.put(currentSection + "." + key, value);
-                    }
+            DbConnectionManager.loadConfig(configPath);
+            Map<String, String> configMap = DbConnectionManager.getConfig();
+            hostIP = configMap.get("Source.Host");
+            if (hostIP == null) hostIP = configMap.get("AS400.Host");
+            user = configMap.get("Source.User");
+            if (user == null) user = configMap.get("AS400.User");
+
+            tgHost = configMap.get("Target.Host");
+            if (tgHost == null) tgHost = configMap.get("TargetMSSQL.Host");
+            tgDb = configMap.get("Target.Database");
+            if (tgDb == null) tgDb = configMap.get("TargetMSSQL.Database");
+            tgUser = configMap.get("Target.User");
+            if (tgUser == null) tgUser = configMap.get("TargetMSSQL.User");
+
+            sourceType = DbConnectionManager.getSourceType();
+            xmlPath = configMap.get("Metadata.XmlPath");
+            if (configMap.containsKey("Metadata.MssqlConnectionString")) {
+                mssqlConnStr = configMap.get("Metadata.MssqlConnectionString");
+                Pattern passPat = Pattern.compile("(?i)password=(ENC:[^;]+)");
+                Matcher passMat = passPat.matcher(mssqlConnStr);
+                if (passMat.find()) {
+                    String encToken = passMat.group(1);
+                    String dbgPass = DbConnectionManager.decryptPassword(encToken);
+                    mssqlConnStr = mssqlConnStr.replace(encToken, dbgPass);
                 }
-                
-                if (configMap.containsKey("AS400.Host")) hostIP = configMap.get("AS400.Host");
-                if (configMap.containsKey("AS400.User")) user = configMap.get("AS400.User");
-                if (configMap.containsKey("AS400.Password")) password = decryptPassword(configMap.get("AS400.Password"));
-                
-                if (configMap.containsKey("TargetMSSQL.Host")) tgHost = configMap.get("TargetMSSQL.Host");
-                if (configMap.containsKey("TargetMSSQL.Database")) tgDb = configMap.get("TargetMSSQL.Database");
-                if (configMap.containsKey("TargetMSSQL.User")) tgUser = configMap.get("TargetMSSQL.User");
-                if (configMap.containsKey("TargetMSSQL.Password")) tgPass = decryptPassword(configMap.get("TargetMSSQL.Password"));
-                
-                if (configMap.containsKey("Metadata.SourceType")) sourceType = configMap.get("Metadata.SourceType").toUpperCase();
-                if (configMap.containsKey("Metadata.XmlPath")) xmlPath = configMap.get("Metadata.XmlPath");
-                if (configMap.containsKey("Metadata.MssqlConnectionString")) {
-                    mssqlConnStr = configMap.get("Metadata.MssqlConnectionString");
-                    Pattern passPat = Pattern.compile("(?i)password=(ENC:[^;]+)");
-                    Matcher passMat = passPat.matcher(mssqlConnStr);
-                    if (passMat.find()) {
-                        String encToken = passMat.group(1);
-                        String dbgPass = decryptPassword(encToken);
-                        mssqlConnStr = mssqlConnStr.replace(encToken, dbgPass);
-                    }
-                }
-            } else {
-                System.out.println("Error: " + configPath + " not found!");
-                System.exit(1);
             }
         } catch (Exception e) {
             System.out.println("Error loading config: " + e.getMessage());
@@ -245,15 +194,12 @@ public class ReconcileRrn {
         ResultSet mssqlRs = null;
 
         try {
-            System.out.println("Connecting to Source AS400 (" + hostIP + ")...");
-            Class.forName("com.ibm.as400.access.AS400JDBCDriver");
-            as400Conn = DriverManager.getConnection("jdbc:as400://" + hostIP + ";prompt=false", user, password);
+            System.out.println("Connecting to Source " + DbConnectionManager.getSourceType() + " (" + hostIP + ")...");
+            as400Conn = DbConnectionManager.getSourceConnection();
             as400Stmt = as400Conn.createStatement();
 
-            System.out.println("Connecting to Target MSSQL (" + tgHost + ")...");
-            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-            String mssqlUrl = "jdbc:sqlserver://" + tgHost + ";databaseName=" + tgDb + ";user=" + tgUser + ";password=" + tgPass + ";encrypt=false;trustServerCertificate=true;";
-            mssqlConn = DriverManager.getConnection(mssqlUrl);
+            System.out.println("Connecting to Target " + DbConnectionManager.getTargetType() + " (" + tgHost + ")...");
+            mssqlConn = DbConnectionManager.getTargetConnection();
             mssqlStmt = mssqlConn.createStatement();
             
             if (runFixed) {

@@ -25,9 +25,6 @@ import javax.crypto.spec.SecretKeySpec;
 
 public class DbHelper {
 
-    private static final byte[] KEY_VAL = new byte[] {
-        'S', 'y', 'n', 'i', 't', 'i', 'V', 'e', 'r', 'i', 'f', 'y', 'K', 'e', 'y', '1'
-    };
 
     // Built-in mockup data constants
     private static final String[] FIRST_NAMES = {
@@ -215,59 +212,28 @@ public class DbHelper {
             return;
         }
 
-        // Load configs
-        String hostIP = "";
-        String user = "";
-        String password = "";
-        String tgHost = "";
-        String tgDb = "";
-        String tgUser = "";
-        String tgPass = "";
+        // Load configs using DbConnectionManager
+        DbConnectionManager.loadConfig(configPath);
+        Map<String, String> configMap = DbConnectionManager.getConfig();
+        String hostIP = configMap.get("Source.Host");
+        if (hostIP == null) hostIP = configMap.get("AS400.Host");
+        String user = configMap.get("Source.User");
+        if (user == null) user = configMap.get("AS400.User");
+        String password = DbConnectionManager.decryptPassword(configMap.containsKey("Source.Password") ? configMap.get("Source.Password") : configMap.get("AS400.Password"));
 
-        try {
-            File configFile = new File(configPath);
-            if (configFile.exists()) {
-                List<String> lines = Files.readAllLines(Paths.get(configPath));
-                Map<String, String> configMap = new HashMap<>();
-                String currentSection = "";
-                
-                for (String line : lines) {
-                    String trimmed = line.trim();
-                    if (trimmed.startsWith("\"AS400\"")) {
-                        currentSection = "AS400";
-                    } else if (trimmed.startsWith("\"Metadata\"")) {
-                        currentSection = "Metadata";
-                    } else if (trimmed.startsWith("\"TargetMSSQL\"")) {
-                        currentSection = "TargetMSSQL";
-                    }
-                    
-                    Pattern p = Pattern.compile("\"(\\w+)\"\\s*:\\s*\"([^\"]*)\"");
-                    Matcher m = p.matcher(trimmed);
-                    if (m.find()) {
-                        String key = m.group(1);
-                        String value = m.group(2);
-                        configMap.put(currentSection + "." + key, value);
-                    }
-                }
-                
-                if (configMap.containsKey("AS400.Host")) hostIP = configMap.get("AS400.Host");
-                if (configMap.containsKey("AS400.User")) user = configMap.get("AS400.User");
-                if (configMap.containsKey("AS400.Password")) password = decryptPassword(configMap.get("AS400.Password"));
-
-                if (configMap.containsKey("TargetMSSQL.Host")) tgHost = configMap.get("TargetMSSQL.Host");
-                if (configMap.containsKey("TargetMSSQL.Database")) tgDb = configMap.get("TargetMSSQL.Database");
-                if (configMap.containsKey("TargetMSSQL.User")) tgUser = configMap.get("TargetMSSQL.User");
-                if (configMap.containsKey("TargetMSSQL.Password")) tgPass = decryptPassword(configMap.get("TargetMSSQL.Password"));
-            }
-        } catch (Exception e) {
-            System.out.println("Error reading config file: " + e.getMessage());
-        }
+        String tgHost = configMap.get("Target.Host");
+        if (tgHost == null) tgHost = configMap.get("TargetMSSQL.Host");
+        String tgDb = configMap.get("Target.Database");
+        if (tgDb == null) tgDb = configMap.get("TargetMSSQL.Database");
+        String tgUser = configMap.get("Target.User");
+        if (tgUser == null) tgUser = configMap.get("TargetMSSQL.User");
+        String tgPass = DbConnectionManager.decryptPassword(configMap.containsKey("Target.Password") ? configMap.get("Target.Password") : configMap.get("TargetMSSQL.Password"));
 
         // Prompt password if empty
         Console console = System.console();
         if (!mssqlTarget && (password == null || password.trim().isEmpty())) {
             if (console != null) {
-                char[] passArray = console.readPassword("Enter password for AS400 user [" + user + "]: ");
+                char[] passArray = console.readPassword("Enter password for source user [" + user + "]: ");
                 password = new String(passArray);
             }
         }
@@ -288,16 +254,12 @@ public class DbHelper {
         Connection conn = null;
         try {
             if (mssqlTarget) {
-                String jdbcUrl = "jdbc:sqlserver://" + tgHost + ";databaseName=" + tgDb + ";user=" + tgUser + ";password=" + tgPass + ";encrypt=false;trustServerCertificate=true;";
-                Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-                System.out.println("Connecting to Target MSSQL (" + tgHost + ")...");
-                conn = DriverManager.getConnection(jdbcUrl);
+                System.out.println("Connecting to Target (" + DbConnectionManager.getTargetType() + ")...");
+                conn = DbConnectionManager.getTargetConnection();
                 System.out.println("Connected successfully.\n");
             } else {
-                Class.forName("com.ibm.as400.access.AS400JDBCDriver");
-                String connStr = "jdbc:as400://" + hostIP + ";prompt=false";
-                System.out.println("Connecting to AS400 (" + hostIP + ")...");
-                conn = DriverManager.getConnection(connStr, user, password);
+                System.out.println("Connecting to Source (" + DbConnectionManager.getSourceType() + ")...");
+                conn = DbConnectionManager.getSourceConnection();
                 System.out.println("Connected successfully.\n");
             }
 
@@ -1183,22 +1145,6 @@ public class DbHelper {
         return val == null ? "" : val.trim();
     }
 
-    private static String decryptPassword(String input) {
-        if (input == null || !input.startsWith("ENC:")) {
-            return input;
-        }
-        try {
-            String encryptedStr = input.substring(4);
-            Cipher cipher = Cipher.getInstance("AES");
-            Key key = new SecretKeySpec(KEY_VAL, "AES");
-            cipher.init(Cipher.DECRYPT_MODE, key);
-            byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(encryptedStr));
-            return new String(decryptedBytes, "UTF-8");
-        } catch (Exception e) {
-            System.out.println("Warning: Decryption failed. Using raw password. Error: " + e.getMessage());
-            return input;
-        }
-    }
 
     private static void queryJournal(Connection conn, String library, String journalName, int limit) throws Exception {
         if (library.isEmpty() || journalName.isEmpty()) {
@@ -1386,29 +1332,25 @@ public class DbHelper {
     }
 
     private static void executeMssqlCommand(String host, String db, String user, String pass, String sql) {
-        String jdbcUrl = "jdbc:sqlserver://" + host + ";databaseName=" + db + ";user=" + user + ";password=" + pass + ";encrypt=false;trustServerCertificate=true;";
         try {
-            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-            try (Connection conn = DriverManager.getConnection(jdbcUrl);
+            try (Connection conn = DbConnectionManager.getTargetConnection();
                  Statement stmt = conn.createStatement()) {
-                System.out.println("Executing SQL on MSSQL target database...");
+                System.out.println("Executing SQL on target database...");
                 int rows = stmt.executeUpdate(sql);
                 System.out.println("Success! Rows affected: " + rows);
             }
         } catch (Exception e) {
-            System.out.println("Error executing MSSQL command: " + e.getMessage());
+            System.out.println("Error executing command on target: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
     private static void executeMssqlQuery(String host, String db, String user, String pass, String sql) {
-        String jdbcUrl = "jdbc:sqlserver://" + host + ";databaseName=" + db + ";user=" + user + ";password=" + pass + ";encrypt=false;trustServerCertificate=true;";
         try {
-            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-            try (Connection conn = DriverManager.getConnection(jdbcUrl);
+            try (Connection conn = DbConnectionManager.getTargetConnection();
                  Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(sql)) {
-                System.out.println("Querying MSSQL target database...");
+                System.out.println("Querying target database...");
                 ResultSetMetaData meta = rs.getMetaData();
                 int cols = meta.getColumnCount();
                 

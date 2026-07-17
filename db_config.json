@@ -1,16 +1,17 @@
 {
-  "AS400": {
+  "Source": {
+    "Type": "AS400",
     "Host": "161.82.146.249",
     "User": "user001",
-    "Password": "ENC:rFMCy8PQ31Cysykjj12FZQ==",
-    "DriverPath": "C:\\Program Files\\Syniti\\Data Replication V9\\Ritmo_i\\lib\\Sql400.dll"
+    "Password": "ENC:rFMCy8PQ31Cysykjj12FZQ=="
   },
   "Metadata": {
     "SourceType": "MSSQL",
     "XmlPath": "Metadata_20260710.xml",
     "MssqlConnectionString": "Server=192.168.13.124;Database=SYNITI;User ID=syniti;Password=ENC:/amUfahqOAWwZzeX3fbznA==;encrypt=false;"
   },
-  "TargetMSSQL": {
+  "Target": {
+    "Type": "MSSQL",
     "Host": "192.168.13.226",
     "Database": "synitidb",
     "User": "sa",

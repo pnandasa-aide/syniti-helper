@@ -4,15 +4,13 @@ import java.io.File;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.security.Key;
-import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.sql.DatabaseMetaData;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -24,19 +22,12 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.crypto.Cipher;
-import javax.crypto.spec.SecretKeySpec;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
-
 public class CheckMigrationSync {
-
-    private static final byte[] KEY_VAL = new byte[] {
-        'S', 'y', 'n', 'i', 't', 'i', 'V', 'e', 'r', 'i', 'f', 'y', 'K', 'e', 'y', '1'
-    };
 
     static class DualPrintStream extends java.io.PrintStream {
         private final java.io.PrintStream fileOut;
@@ -310,57 +301,43 @@ public class CheckMigrationSync {
         
         String mssqlConnStr = "";
 
-        // 1. Load Configurations from db_config.json
+        // 1. Load Configurations from db_config.json using DbConnectionManager
         try {
-            File configFile = new File(configPath);
-            if (configFile.exists()) {
-                List<String> lines = Files.readAllLines(Paths.get(configPath));
-                Map<String, String> configMap = new HashMap<>();
-                String currentSection = "";
-                
-                for (String line : lines) {
-                    String trimmed = line.trim();
-                    if (trimmed.startsWith("\"AS400\"")) {
-                        currentSection = "AS400";
-                    } else if (trimmed.startsWith("\"Metadata\"")) {
-                        currentSection = "Metadata";
-                    } else if (trimmed.startsWith("\"TargetMSSQL\"")) {
-                        currentSection = "TargetMSSQL";
-                    }
-                    
-                    Pattern p = Pattern.compile("\"(\\w+)\"\\s*:\\s*\"([^\"]*)\"");
-                    Matcher m = p.matcher(trimmed);
-                    if (m.find()) {
-                        String key = m.group(1);
-                        String value = m.group(2);
-                        configMap.put(currentSection + "." + key, value);
-                    }
+            DbConnectionManager.loadConfig(configPath);
+            Map<String, String> configMap = DbConnectionManager.getConfig();
+            
+            hostIP = configMap.get("Source.Host");
+            if (hostIP == null) hostIP = configMap.get("AS400.Host");
+            user = configMap.get("Source.User");
+            if (user == null) user = configMap.get("AS400.User");
+            password = DbConnectionManager.decryptPassword(configMap.containsKey("Source.Password") ? configMap.get("Source.Password") : configMap.get("AS400.Password"));
+            
+            sourceType = DbConnectionManager.getSourceType();
+            xmlPath = configMap.get("Metadata.XmlPath");
+            sqlCePath = configMap.get("Metadata.SqlCePath");
+            
+            if (configMap.containsKey("Metadata.MssqlConnectionString")) {
+                mssqlConnStr = configMap.get("Metadata.MssqlConnectionString");
+                Pattern passPat = Pattern.compile("(?i)password=(ENC:[^;]+)");
+                Matcher passMat = passPat.matcher(mssqlConnStr);
+                if (passMat.find()) {
+                    String encToken = passMat.group(1);
+                    String decPass = DbConnectionManager.decryptPassword(encToken);
+                    mssqlConnStr = mssqlConnStr.replace(encToken, decPass);
                 }
-                
-                if (configMap.containsKey("AS400.Host")) hostIP = configMap.get("AS400.Host");
-                if (configMap.containsKey("AS400.User")) user = configMap.get("AS400.User");
-                if (configMap.containsKey("AS400.Password")) password = decryptPassword(configMap.get("AS400.Password"));
-                if (configMap.containsKey("Metadata.SourceType")) sourceType = configMap.get("Metadata.SourceType").toUpperCase();
-                if (configMap.containsKey("Metadata.XmlPath")) xmlPath = configMap.get("Metadata.XmlPath");
-                if (configMap.containsKey("Metadata.SqlCePath")) sqlCePath = configMap.get("Metadata.SqlCePath");
-                if (configMap.containsKey("Metadata.MssqlConnectionString")) {
-                    mssqlConnStr = configMap.get("Metadata.MssqlConnectionString");
-                    Pattern passPat = Pattern.compile("(?i)password=(ENC:[^;]+)");
-                    Matcher passMat = passPat.matcher(mssqlConnStr);
-                    if (passMat.find()) {
-                        String encToken = passMat.group(1);
-                        String decPass = decryptPassword(encToken);
-                        mssqlConnStr = mssqlConnStr.replace(encToken, decPass);
-                    }
-                }
-                
-                if (configMap.containsKey("TargetMSSQL.Host")) tgHost = configMap.get("TargetMSSQL.Host");
-                if (configMap.containsKey("TargetMSSQL.Database")) tgDb = configMap.get("TargetMSSQL.Database");
-                if (configMap.containsKey("TargetMSSQL.User")) tgUser = configMap.get("TargetMSSQL.User");
-                if (configMap.containsKey("TargetMSSQL.Password")) tgPass = decryptPassword(configMap.get("TargetMSSQL.Password"));
-                
-                System.out.println("Loaded configurations from: " + configPath);
+            } else {
+                mssqlConnStr = DbConnectionManager.getTargetConnectionString();
             }
+            
+            tgHost = configMap.get("Target.Host");
+            if (tgHost == null) tgHost = configMap.get("TargetMSSQL.Host");
+            tgDb = configMap.get("Target.Database");
+            if (tgDb == null) tgDb = configMap.get("TargetMSSQL.Database");
+            tgUser = configMap.get("Target.User");
+            if (tgUser == null) tgUser = configMap.get("TargetMSSQL.User");
+            tgPass = DbConnectionManager.decryptPassword(configMap.containsKey("Target.Password") ? configMap.get("Target.Password") : configMap.get("TargetMSSQL.Password"));
+            
+            System.out.println("Loaded configurations from: " + configPath);
         } catch (Exception e) {
             System.out.println("Error reading config file: " + e.getMessage());
             if (debug) {
@@ -967,57 +944,60 @@ public class CheckMigrationSync {
 
         // 4. Query Attached Journal Sequence
         if (!finalMetaSourceMode && !finalShowPks && !finalShowCount && !finalRrnMode) {
-            Connection as400Conn = null;
-            try {
-                System.out.println("Connecting to AS400 (" + hostIP + ") via JDBC...");
-                Class.forName("com.ibm.as400.access.AS400JDBCDriver");
-                as400Conn = DriverManager.getConnection("jdbc:as400://" + hostIP + ";prompt=false", user, password);
-
-                // Query AS400 timezone offset and calculate net shift
-                try (Statement tzStmt = as400Conn.createStatement();
-                     ResultSet tzRs = tzStmt.executeQuery("SELECT CURRENT TIMEZONE FROM SYSIBM.SYSDUMMY1")) {
-                    if (tzRs.next()) {
-                        int as400TzValue = tzRs.getInt(1); // e.g. 70000
-                        int as400OffsetHours = as400TzValue / 10000;
-                        int runnerOffsetHours = java.time.OffsetDateTime.now().getOffset().getTotalSeconds() / 3600;
-                        netTimezoneShiftHours = runnerOffsetHours - as400OffsetHours;
+            if ("AS400".equalsIgnoreCase(sourceType)) {
+                Connection as400Conn = null;
+                try {
+                    System.out.println("Connecting to AS400 (" + hostIP + ") via JDBC...");
+                    as400Conn = DbConnectionManager.getSourceConnection();
+    
+                    // Query AS400 timezone offset and calculate net shift
+                    try (Statement tzStmt = as400Conn.createStatement();
+                         ResultSet tzRs = tzStmt.executeQuery("SELECT CURRENT TIMEZONE FROM SYSIBM.SYSDUMMY1")) {
+                        if (tzRs.next()) {
+                            int as400TzValue = tzRs.getInt(1); // e.g. 70000
+                            int as400OffsetHours = as400TzValue / 10000;
+                            int runnerOffsetHours = java.time.OffsetDateTime.now().getOffset().getTotalSeconds() / 3600;
+                            netTimezoneShiftHours = runnerOffsetHours - as400OffsetHours;
+                            if (finalDebug) {
+                                System.out.println("[DEBUG] AS400 TZ: " + as400TzValue + " (" + as400OffsetHours + "h), Runner Offset: " + runnerOffsetHours + "h -> Net Shift: " + netTimezoneShiftHours + "h");
+                            }
+                        }
+                    } catch (Exception ex) {
                         if (finalDebug) {
-                            System.out.println("[DEBUG] AS400 TZ: " + as400TzValue + " (" + as400OffsetHours + "h), Runner Offset: " + runnerOffsetHours + "h -> Net Shift: " + netTimezoneShiftHours + "h");
+                            System.out.println("[DEBUG] Failed to query AS400 timezone: " + ex.getMessage());
                         }
                     }
-                } catch (Exception ex) {
+    
+                    System.out.println("\n1. QUERYING ATTACHED JOURNAL RECEIVER & SEQUENCE ON AS400... (For Sequence Check)");
+                    String jrnQuery = "SELECT JOURNAL_LIBRARY, JOURNAL_NAME, JOURNAL_RECEIVER_NAME, LAST_SEQUENCE_NUMBER FROM QSYS2.JOURNAL_RECEIVER_INFO WHERE STATUS = 'ATTACHED' AND JOURNAL_LIBRARY = 'TBLIBTST' AND JOURNAL_NAME = 'QSQJRN'";
                     if (finalDebug) {
-                        System.out.println("[DEBUG] Failed to query AS400 timezone: " + ex.getMessage());
+                        System.out.println("[DEBUG] Executing Journal Query: " + jrnQuery);
                     }
+                    Statement jrnStmt = as400Conn.createStatement();
+                    ResultSet jrnRs = jrnStmt.executeQuery(jrnQuery);
+                    if (jrnRs.next()) {
+                        journalLib = getSafeString(jrnRs, "JOURNAL_LIBRARY");
+                        journalName = getSafeString(jrnRs, "JOURNAL_NAME");
+                        attachedReceiver = getSafeString(jrnRs, "JOURNAL_RECEIVER_NAME");
+                        currentJournalSeq = jrnRs.getLong("LAST_SEQUENCE_NUMBER");
+                        
+                        System.out.println("   Journal: " + journalLib + "/" + journalName);
+                        System.out.println("   Attached Receiver: " + attachedReceiver);
+                        System.out.println("   Current Sequence Number: " + currentJournalSeq);
+                    }
+                    jrnRs.close();
+                    jrnStmt.close();
+                } catch (Exception e) {
+                    System.out.println("Failed to connect to AS400 or query journal: " + e.getMessage());
+                    if (finalDebug) {
+                        e.printStackTrace(System.out);
+                    }
+                    return;
+                } finally {
+                    try { if (as400Conn != null) as400Conn.close(); } catch(Exception e) {}
                 }
-
-                System.out.println("\n1. QUERYING ATTACHED JOURNAL RECEIVER & SEQUENCE ON AS400... (For Sequence Check)");
-                String jrnQuery = "SELECT JOURNAL_LIBRARY, JOURNAL_NAME, JOURNAL_RECEIVER_NAME, LAST_SEQUENCE_NUMBER FROM QSYS2.JOURNAL_RECEIVER_INFO WHERE STATUS = 'ATTACHED' AND JOURNAL_LIBRARY = 'TBLIBTST' AND JOURNAL_NAME = 'QSQJRN'";
-                if (finalDebug) {
-                    System.out.println("[DEBUG] Executing Journal Query: " + jrnQuery);
-                }
-                Statement jrnStmt = as400Conn.createStatement();
-                ResultSet jrnRs = jrnStmt.executeQuery(jrnQuery);
-                if (jrnRs.next()) {
-                    journalLib = getSafeString(jrnRs, "JOURNAL_LIBRARY");
-                    journalName = getSafeString(jrnRs, "JOURNAL_NAME");
-                    attachedReceiver = getSafeString(jrnRs, "JOURNAL_RECEIVER_NAME");
-                    currentJournalSeq = jrnRs.getLong("LAST_SEQUENCE_NUMBER");
-                    
-                    System.out.println("   Journal: " + journalLib + "/" + journalName);
-                    System.out.println("   Attached Receiver: " + attachedReceiver);
-                    System.out.println("   Current Sequence Number: " + currentJournalSeq);
-                }
-                jrnRs.close();
-                jrnStmt.close();
-            } catch (Exception e) {
-                System.out.println("Failed to connect to AS400 or query journal: " + e.getMessage());
-                if (finalDebug) {
-                    e.printStackTrace(System.out);
-                }
-                return;
-            } finally {
-                try { if (as400Conn != null) as400Conn.close(); } catch(Exception e) {}
+            } else {
+                System.out.println("Skip querying journal receiver (Source is " + sourceType + ", not AS400).");
             }
         } else {
             System.out.println("Skip querying attached journal receiver.");
@@ -1126,50 +1106,41 @@ public class CheckMigrationSync {
                     queryTablePath = "[" + ti.targetSchemaName + "].[" + ti.targetTableName + "]";
                 }
                 try {
-                    myAs400 = DriverManager.getConnection("jdbc:as400://" + finalHost + ";prompt=false", finalUser, finalPass);
+                    myAs400 = DbConnectionManager.getSourceConnection();
                     
                     if (finalMetaSourceMode) {
-                        // 1. Query physical columns from AS400 QSYS2.SYSCOLUMNS
+                        // 1. Query physical columns using standard DatabaseMetaData
                         Map<String, String> dbCols = new HashMap<>();
                         try {
-                            PreparedStatement colStmt = myAs400.prepareStatement(
-                                "SELECT COLUMN_NAME, DATA_TYPE FROM QSYS2.SYSCOLUMNS " +
-                                "WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?"
-                            );
-                            colStmt.setString(1, ti.schemaName);
-                            colStmt.setString(2, ti.tableName);
-                            ResultSet colRs = colStmt.executeQuery();
-                            while (colRs.next()) {
-                                String cName = getSafeString(colRs, 1).toUpperCase();
-                                String dType = getSafeString(colRs, 2).toUpperCase();
-                                dbCols.put(cName, dType);
+                            DatabaseMetaData dmd = myAs400.getMetaData();
+                            try (ResultSet colRs = dmd.getColumns(null, ti.schemaName, ti.tableName, null)) {
+                                while (colRs.next()) {
+                                    String cName = colRs.getString("COLUMN_NAME").toUpperCase();
+                                    String dType = colRs.getString("TYPE_NAME").toUpperCase();
+                                    dbCols.put(cName, dType);
+                                }
                             }
-                            colRs.close();
-                            colStmt.close();
                         } catch (Exception ex) {
                             ti.sampleStatus = "ERROR DB";
                             return;
                         }
 
-                        // 2. Query actual physical PKs from AS400 QSYS2.SYSKEYCST
+                        // 2. Query actual physical PKs using standard DatabaseMetaData
                         Set<String> actualSrcPks = new LinkedHashSet<>();
                         try {
-                            PreparedStatement srcPkStmt = myAs400.prepareStatement(
-                                "SELECT COLUMN_NAME FROM QSYS2.SYSKEYCST " +
-                                "WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? " +
-                                "ORDER BY ORDINAL_POSITION"
-                            );
-                            srcPkStmt.setString(1, ti.schemaName);
-                            srcPkStmt.setString(2, ti.tableName);
-                            ResultSet srcPkRs = srcPkStmt.executeQuery();
-                            while (srcPkRs.next()) {
-                                String colName = getSafeString(srcPkRs, 1);
-                                if (!colName.isEmpty()) {
-                                    actualSrcPks.add(colName.toUpperCase());
+                            DatabaseMetaData dmd = myAs400.getMetaData();
+                            List<String[]> pkList = new ArrayList<>();
+                            try (ResultSet srcPkRs = dmd.getPrimaryKeys(null, ti.schemaName, ti.tableName)) {
+                                while (srcPkRs.next()) {
+                                    String colName = srcPkRs.getString("COLUMN_NAME");
+                                    int seq = srcPkRs.getInt("KEY_SEQ");
+                                    pkList.add(new String[]{colName, String.valueOf(seq)});
                                 }
                             }
-                            srcPkRs.close();
-                            srcPkStmt.close();
+                            pkList.sort((a, b) -> Integer.compare(Integer.parseInt(a[1]), Integer.parseInt(b[1])));
+                            for (String[] pk : pkList) {
+                                actualSrcPks.add(pk[0].toUpperCase());
+                            }
                         } catch (Exception pkEx) {}
 
                         // 3. Resolve metadata lists
@@ -1428,10 +1399,10 @@ public class CheckMigrationSync {
                         }
                     }
 
-                    // D. MSSQL Target Verification
+                    // D. Target Verification
                     if (finalMssqlNeeded && !finalSeqMode) {
                         try {
-                            myMssql = DriverManager.getConnection(finalMssqlConnStr);
+                            myMssql = DbConnectionManager.getTargetConnection();
                             String dbCatalog = "UNKNOWN";
                             try { dbCatalog = myMssql.getCatalog(); } catch (Exception e) {}
                             if (ti.targetCatalogName != null && !ti.targetCatalogName.isEmpty()) {
@@ -1442,21 +1413,15 @@ public class CheckMigrationSync {
                             List<String> actualTargetCols = new ArrayList<>();
                             
                             try {
-                                String schemaTablePrefix = "";
-                                if (ti.targetCatalogName != null && !ti.targetCatalogName.isEmpty()) {
-                                    schemaTablePrefix = "[" + ti.targetCatalogName + "].";
-                                }
-                                String colInspectSql = "SELECT COLUMN_NAME FROM " + schemaTablePrefix + "INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '" + ti.targetTableName + "' AND TABLE_SCHEMA = '" + ti.targetSchemaName + "'";
                                 if (finalDebug) {
-                                    System.out.println("[DEBUG] Database: " + dbCatalog + " | Inspecting MSSQL Columns for " + queryTablePath + ": " + colInspectSql);
+                                    System.out.println("[DEBUG] Database: " + dbCatalog + " | Inspecting Target Columns for " + queryTablePath);
                                 }
-                                Statement inspectStmt = myMssql.createStatement();
-                                ResultSet inspectRs = inspectStmt.executeQuery(colInspectSql);
-                                while (inspectRs.next()) {
-                                    actualTargetCols.add(inspectRs.getString(1));
+                                DatabaseMetaData targetDmd = myMssql.getMetaData();
+                                try (ResultSet inspectRs = targetDmd.getColumns(null, ti.targetSchemaName, ti.targetTableName, null)) {
+                                    while (inspectRs.next()) {
+                                        actualTargetCols.add(inspectRs.getString("COLUMN_NAME"));
+                                    }
                                 }
-                                inspectRs.close();
-                                inspectStmt.close();
                             } catch (Exception inspectEx) {
                                 System.out.println("[ERROR] Exception inspecting target columns for " + ti.schemaName + "." + ti.tableName + " in database " + dbCatalog + ": " + inspectEx.getMessage());
                                 if (finalDebug) {
@@ -2638,8 +2603,8 @@ public class CheckMigrationSync {
         }
 
         System.out.println("Select the field you want to encrypt in db_config.json:");
-        System.out.println("1. AS400 Source Password");
-        System.out.println("2. Target MSSQL Connection Password");
+        System.out.println("1. Source Database Password (Source or AS400 block)");
+        System.out.println("2. Target Database Password (Target or TargetMSSQL block)");
         System.out.println("3. Metadata MSSQL Connection Password");
         System.out.print("Enter choice (1, 2 or 3): ");
         String choice = console.readLine().trim();
@@ -2659,11 +2624,7 @@ public class CheckMigrationSync {
         }
 
         try {
-            Cipher cipher = Cipher.getInstance("AES");
-            Key key = new SecretKeySpec(KEY_VAL, "AES");
-            cipher.init(Cipher.ENCRYPT_MODE, key);
-            byte[] encBytes = cipher.doFinal(rawValueToEncrypt.getBytes("UTF-8"));
-            String encToken = "ENC:" + Base64.getEncoder().encodeToString(encBytes);
+            String encToken = DbConnectionManager.encryptPassword(rawValueToEncrypt);
             System.out.println("\nGenerated Token:");
             System.out.println(encToken);
 
@@ -2678,12 +2639,12 @@ public class CheckMigrationSync {
                     
                     for (String line : lines) {
                         String trimmed = line.trim();
-                        if (trimmed.startsWith("\"AS400\"")) {
-                            currentSection = "AS400";
+                        if (trimmed.startsWith("\"AS400\"") || trimmed.startsWith("\"Source\"")) {
+                            currentSection = "Source";
                         } else if (trimmed.startsWith("\"Metadata\"")) {
                             currentSection = "Metadata";
-                        } else if (trimmed.startsWith("\"TargetMSSQL\"")) {
-                            currentSection = "TargetMSSQL";
+                        } else if (trimmed.startsWith("\"TargetMSSQL\"") || trimmed.startsWith("\"Target\"")) {
+                            currentSection = "Target";
                         }
                         
                         if (choice.equals("3") && trimmed.startsWith("\"MssqlConnectionString\"") && currentSection.equals("Metadata")) {
@@ -2691,8 +2652,8 @@ public class CheckMigrationSync {
                             String updatedLine = line.replaceAll("(?i)password=[^;\"]+", "Password=" + encToken);
                             updatedLines.add(updatedLine);
                         } else if (trimmed.startsWith("\"Password\"") && 
-                                   ((choice.equals("1") && currentSection.equals("AS400")) || 
-                                    (choice.equals("2") && currentSection.equals("TargetMSSQL")))) {
+                                   ((choice.equals("1") && currentSection.equals("Source")) || 
+                                    (choice.equals("2") && currentSection.equals("Target")))) {
                             String updatedLine = line.replaceAll("\":\\s*\"[^\"]*\"", "\": \"" + encToken + "\"");
                             updatedLines.add(updatedLine);
                         } else {
@@ -2722,22 +2683,6 @@ public class CheckMigrationSync {
         return val == null ? "" : val.trim();
     }
 
-    private static String decryptPassword(String input) {
-        if (input == null || !input.startsWith("ENC:")) {
-            return input;
-        }
-        try {
-            String encryptedStr = input.substring(4);
-            Cipher cipher = Cipher.getInstance("AES");
-            Key key = new SecretKeySpec(KEY_VAL, "AES");
-            cipher.init(Cipher.DECRYPT_MODE, key);
-            byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(encryptedStr));
-            return new String(decryptedBytes, "UTF-8");
-        } catch (Exception e) {
-            System.out.println("Warning: Decryption failed. Using raw password. Error: " + e.getMessage());
-            return input;
-        }
-    }
 
     private static boolean isTypeCompatible(String metaType, String dbType) {
         if (metaType == null || dbType == null) return false;

@@ -1,8 +1,6 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -11,8 +9,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
@@ -39,33 +35,33 @@ public class VerifyJournalSync {
         String sqlCePath = "C:\\Program Files\\Syniti\\Data Replication V9\\SQLServerCe\\metadata.sdf";
         String hostIP = "161.82.146.249";
         String user = "user001";
-        String password = "pwdN03xpr";
         String mssqlConnStr = "";
 
-        // 1. Load Configurations from db_config.json
+        // 1. Load Configurations from db_config.json using DbConnectionManager
         try {
-            File configFile = new File(configPath);
-            if (configFile.exists()) {
-                String content = new String(Files.readAllBytes(Paths.get(configPath)));
-                Pattern p = Pattern.compile("\"(\\w+)\"\\s*:\\s*\"([^\"]+)\"");
-                Matcher m = p.matcher(content);
-                Map<String, String> configMap = new HashMap<>();
-                while (m.find()) {
-                    configMap.put(m.group(1), m.group(2));
-                }
-                
-                if (configMap.containsKey("Host")) hostIP = configMap.get("Host");
-                if (configMap.containsKey("User")) user = configMap.get("User");
-                if (configMap.containsKey("Password")) password = configMap.get("Password");
-                if (configMap.containsKey("SourceType")) sourceType = configMap.get("SourceType").toUpperCase();
-                if (configMap.containsKey("XmlPath")) xmlPath = configMap.get("XmlPath");
-                if (configMap.containsKey("SqlCePath")) sqlCePath = configMap.get("SqlCePath");
-                if (configMap.containsKey("MssqlConnectionString")) mssqlConnStr = configMap.get("MssqlConnectionString");
-                
-                System.out.println("Loaded configurations from: " + configPath);
-            } else {
-                System.out.println("Configuration file " + configPath + " not found, using defaults.");
-            }
+            DbConnectionManager.loadConfig(configPath);
+            Map<String, String> configMap = DbConnectionManager.getConfig();
+            
+            hostIP = configMap.get("Source.Host");
+            if (hostIP == null) hostIP = configMap.get("AS400.Host");
+            if (hostIP == null) hostIP = configMap.get("Host");
+            
+            user = configMap.get("Source.User");
+            if (user == null) user = configMap.get("AS400.User");
+            if (user == null) user = configMap.get("User");
+            
+            sourceType = DbConnectionManager.getSourceType();
+            
+            xmlPath = configMap.get("Metadata.XmlPath");
+            if (xmlPath == null) xmlPath = configMap.get("XmlPath");
+            
+            sqlCePath = configMap.get("Metadata.SqlCePath");
+            if (sqlCePath == null) sqlCePath = configMap.get("SqlCePath");
+            
+            mssqlConnStr = configMap.get("Metadata.MssqlConnectionString");
+            if (mssqlConnStr == null) mssqlConnStr = configMap.get("MssqlConnectionString");
+            
+            System.out.println("Loaded configurations from: " + configPath);
         } catch (Exception e) {
             System.out.println("Error reading config file: " + e.getMessage());
         }
@@ -304,11 +300,9 @@ public class VerifyJournalSync {
         }
 
         try {
-            // 3. Connect to AS400 via JDBC
-            System.out.println("Connecting to AS400 (" + hostIP + ") via JDBC...");
-            Class.forName("com.ibm.as400.access.AS400JDBCDriver");
-            String url = "jdbc:as400://" + hostIP + ";prompt=false";
-            Connection conn = DriverManager.getConnection(url, user, password);
+            // 3. Connect to Source via JDBC using DbConnectionManager
+            System.out.println("Connecting to Source " + DbConnectionManager.getSourceType() + " (" + hostIP + ") via JDBC...");
+            Connection conn = DbConnectionManager.getSourceConnection();
 
             // Cache for attached receivers: "Lib.Jrn" -> "Receiver"
             Map<String, String> receiverCache = new HashMap<>();
