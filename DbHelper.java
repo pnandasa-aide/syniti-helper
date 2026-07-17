@@ -69,6 +69,7 @@ public class DbHelper {
         String configPath = "db_config.json";
         String mssqlSql = "";
         boolean mssqlTarget = false;
+        boolean randomMock = false;
 
         // Simple CLI arguments parsing
         for (int i = 0; i < args.length; i++) {
@@ -199,6 +200,8 @@ public class DbHelper {
                 mssqlSql = args[++i];
             } else if (args[i].equals("--mssql-target") || args[i].equals("--target")) {
                 mssqlTarget = true;
+            } else if (args[i].equals("--random") || args[i].equals("--random-mock")) {
+                randomMock = true;
             } else if (args[i].equals("--config") && i + 1 < args.length) {
                 configPath = args[++i];
             } else if (args[i].equals("--help") || args[i].equals("-h")) {
@@ -338,7 +341,7 @@ public class DbHelper {
                     } else {
                         finalRows = Integer.parseInt(mockRowsStr);
                     }
-                    generateMockData(conn, library, table, finalRows, operation, dryRun, mssqlTarget);
+                    generateMockData(conn, library, table, finalRows, operation, dryRun, mssqlTarget, randomMock);
                     break;
                 case "query-journal":
                     queryJournal(conn, library, journalName, queryLimit);
@@ -681,7 +684,7 @@ public class DbHelper {
         cs.close();
     }
 
-    private static void generateMockData(Connection conn, String library, String table, int rowsCount, String operation, boolean dryRun, boolean mssqlTarget) throws Exception {
+    private static void generateMockData(Connection conn, String library, String table, int rowsCount, String operation, boolean dryRun, boolean mssqlTarget, boolean randomMock) throws Exception {
         if (library.isEmpty() || table.isEmpty() || rowsCount <= 0) {
             System.out.println("Error: Please specify library (-l), table (-t), and rows count (--rows).");
             return;
@@ -797,9 +800,9 @@ public class DbHelper {
         if (operation.equals("INSERT")) {
             insertMockData(conn, libUpper, tblUpper, rowsCount, columnSchema, colsList, rand, dryRun);
         } else if (operation.equals("UPDATE")) {
-            updateMockData(conn, libUpper, tblUpper, rowsCount, columnSchema, colsList, pks, useRrn, rand, dryRun, dbType);
+            updateMockData(conn, libUpper, tblUpper, rowsCount, columnSchema, colsList, pks, useRrn, rand, dryRun, dbType, randomMock);
         } else if (operation.equals("DELETE")) {
-            deleteMockData(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dryRun, dbType);
+            deleteMockData(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dryRun, dbType, randomMock);
         } else if (operation.equals("MIXED")) {
             int ins = rowsCount / 3;
             int upd = rowsCount / 3;
@@ -809,10 +812,10 @@ public class DbHelper {
                 insertMockData(conn, libUpper, tblUpper, ins, columnSchema, colsList, rand, dryRun);
             }
             if (upd > 0) {
-                updateMockData(conn, libUpper, tblUpper, upd, columnSchema, colsList, pks, useRrn, rand, dryRun, dbType);
+                updateMockData(conn, libUpper, tblUpper, upd, columnSchema, colsList, pks, useRrn, rand, dryRun, dbType, randomMock);
             }
             if (del > 0) {
-                deleteMockData(conn, libUpper, tblUpper, del, pks, useRrn, dryRun, dbType);
+                deleteMockData(conn, libUpper, tblUpper, del, pks, useRrn, dryRun, dbType, randomMock);
             }
         }
     }
@@ -867,7 +870,7 @@ public class DbHelper {
         }
     }
 
-    private static void updateMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, Map<String, String[]> columnSchema, List<String> colsList, List<String> pks, boolean useRrn, Random rand, boolean dryRun, String dbType) throws Exception {
+    private static void updateMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, Map<String, String[]> columnSchema, List<String> colsList, List<String> pks, boolean useRrn, Random rand, boolean dryRun, String dbType, boolean randomMock) throws Exception {
         List<String> nonPkCols = new ArrayList<>();
         for (String col : colsList) {
             if (!pks.contains(col)) {
@@ -879,7 +882,7 @@ public class DbHelper {
             return;
         }
 
-        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dbType);
+        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dbType, randomMock);
         if (existingRows.isEmpty()) {
             System.out.println("Warning: No existing rows found in table to update.");
             return;
@@ -963,8 +966,8 @@ public class DbHelper {
         }
     }
 
-    private static void deleteMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, boolean dryRun, String dbType) throws Exception {
-        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dbType);
+    private static void deleteMockData(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, boolean dryRun, String dbType, boolean randomMock) throws Exception {
+        List<Map<String, Object>> existingRows = fetchExistingRows(conn, libUpper, tblUpper, rowsCount, pks, useRrn, dbType, randomMock);
         if (existingRows.isEmpty()) {
             System.out.println("Warning: No existing rows found in table to delete.");
             return;
@@ -1024,7 +1027,7 @@ public class DbHelper {
         }
     }
 
-    private static List<Map<String, Object>> fetchExistingRows(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, String dbType) throws Exception {
+    private static List<Map<String, Object>> fetchExistingRows(Connection conn, String libUpper, String tblUpper, int rowsCount, List<String> pks, boolean useRrn, String dbType, boolean randomMock) throws Exception {
         List<Map<String, Object>> existingRows = new ArrayList<>();
         StringBuilder selectSql = new StringBuilder();
         
@@ -1042,24 +1045,40 @@ public class DbHelper {
             }
         }
 
+        String orderByStr = "";
+        if (randomMock) {
+            if ("MSSQL".equalsIgnoreCase(dbType)) {
+                orderByStr = " ORDER BY NEWID()";
+            } else if ("AS400".equalsIgnoreCase(dbType)) {
+                orderByStr = " ORDER BY RAND()";
+            } else if ("ORACLE".equalsIgnoreCase(dbType)) {
+                orderByStr = " ORDER BY dbms_random.value";
+            } else if ("MYSQL".equalsIgnoreCase(dbType)) {
+                orderByStr = " ORDER BY RAND()";
+            } else {
+                orderByStr = " ORDER BY RANDOM()";
+            }
+        }
+
         if ("MSSQL".equalsIgnoreCase(dbType)) {
             selectSql.append("SELECT TOP ").append(rowsCount).append(" ").append(colsSb)
-                     .append(" FROM ").append(libUpper).append(".").append(tblUpper);
+                     .append(" FROM ").append(libUpper).append(".").append(tblUpper)
+                     .append(orderByStr);
         } else if ("AS400".equalsIgnoreCase(dbType)) {
             selectSql.append("SELECT ").append(colsSb)
                      .append(" FROM ").append(libUpper).append(".").append(tblUpper);
             if (useRrn) {
                 selectSql.append(" A");
             }
-            selectSql.append(" FETCH FIRST ").append(rowsCount).append(" ROWS ONLY");
+            selectSql.append(orderByStr).append(" FETCH FIRST ").append(rowsCount).append(" ROWS ONLY");
         } else if ("ORACLE".equalsIgnoreCase(dbType)) {
             selectSql.append("SELECT ").append(colsSb)
                      .append(" FROM ").append(libUpper).append(".").append(tblUpper)
-                     .append(" FETCH FIRST ").append(rowsCount).append(" ROWS ONLY");
+                     .append(orderByStr).append(" FETCH FIRST ").append(rowsCount).append(" ROWS ONLY");
         } else {
             selectSql.append("SELECT ").append(colsSb)
                      .append(" FROM ").append(libUpper).append(".").append(tblUpper)
-                     .append(" LIMIT ").append(rowsCount);
+                     .append(orderByStr).append(" LIMIT ").append(rowsCount);
         }
 
         Statement selStmt = conn.createStatement();

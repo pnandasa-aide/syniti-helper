@@ -120,12 +120,13 @@ Stops active journaling on the physical file.
 ### 7. Populate Mock Data
 Generates and batch-inserts realistic mock rows matching the column structure.
 ```bash
-./run_dbhelper.sh --mock-data <library>.<table_name> --rows <N> [--operation <INSERT|UPDATE|DELETE|MIXED>] [--dry-run] [--mssql-target]
+./run_dbhelper.sh --mock-data <library>.<table_name> --rows <N> [--operation <INSERT|UPDATE|DELETE|MIXED>] [--dry-run] [--target] [--random]
 ```
 * **Options**:
   * `--operation <INSERT|UPDATE|DELETE|MIXED>`: Select mock operation (default: `INSERT`). For `UPDATE` and `DELETE`, it queries existing row PKs or RRNs and updates/deletes those matching rows. For `MIXED`, it automatically divides the total rows into thirds and runs all 3 operations (inserts, updates, and deletes) sequentially in a single run.
   * `--dry-run`: Prints the SQL statements to stdout with actual mock values/literals formatted instead of running them on the database.
-  * `--mssql-target`: Redirects the mockup engine to run against the Target MSSQL database instead of the default AS400 source database. It queries SQL Server metadata catalogs and generates compliant T-SQL queries.
+  * `--target`, `--mssql-target`: Redirects the mockup engine to run against the Target database instead of the default Source database. It queries metadata catalogs dynamically and generates compliant queries.
+  * `--random`, `--random-mock`: For `UPDATE`, `DELETE`, and `MIXED` workloads, queries and selects records **randomly** across the database instead of selecting the first $N$ rows sequentially. Uses database-specific functions (`NEWID()`, `RAND()`, `RANDOM()`, or `dbms_random.value`) for performance.
 * **Mock Generator Rules**:
   * Automatically matches field patterns based on naming (e.g. `NAME`, `FIRST_NAME`, `LAST_NAME`, `EMAIL`, `PHONE`) on text fields.
   * Replaces default inputs with type-compatible mock values (`BigDecimal` for decimals, `Timestamp`/`Date` for temporal columns, random strings for char buffers).
@@ -135,13 +136,13 @@ Generates and batch-inserts realistic mock rows matching the column structure.
     ```bash
     ./run_dbhelper.sh --mock-data TBLIBTST.CHDRPF50_MULTI --rows 5 --dry-run
     ```
-  * **Delete Dry Run**:
+  * **Random Delete Dry Run**:
     ```bash
-    ./run_dbhelper.sh --mock-data TBLIBTST.CHDRPF50_MULTI --rows 5 --operation DELETE --dry-run
+    ./run_dbhelper.sh --mock-data TBLIBTST.CHDRPF50_MULTI --rows 5 --operation DELETE --random --dry-run
     ```
-  * **Update Live Run**:
+  * **Random Update Live Run**:
     ```bash
-    ./run_dbhelper.sh --mock-data TBLIBTST.CHDRPF50_MULTI --rows 10 --operation UPDATE
+    ./run_dbhelper.sh --mock-data TBLIBTST.CHDRPF50_MULTI --rows 10 --operation UPDATE --random
     ```
 
 ### 8. Query Journal Entries
