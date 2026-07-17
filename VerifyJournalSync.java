@@ -50,7 +50,10 @@ public class VerifyJournalSync {
             if (user == null) user = configMap.get("AS400.User");
             if (user == null) user = configMap.get("User");
             
-            sourceType = DbConnectionManager.getSourceType();
+            sourceType = configMap.get("Metadata.SourceType");
+            if (sourceType == null) sourceType = configMap.get("SourceType");
+            if (sourceType == null) sourceType = "XML";
+            sourceType = sourceType.trim().toUpperCase();
             
             xmlPath = configMap.get("Metadata.XmlPath");
             if (xmlPath == null) xmlPath = configMap.get("XmlPath");

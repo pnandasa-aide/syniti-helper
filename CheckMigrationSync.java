@@ -312,7 +312,10 @@ public class CheckMigrationSync {
             if (user == null) user = configMap.get("AS400.User");
             password = DbConnectionManager.decryptPassword(configMap.containsKey("Source.Password") ? configMap.get("Source.Password") : configMap.get("AS400.Password"));
             
-            sourceType = DbConnectionManager.getSourceType();
+            sourceType = configMap.get("Metadata.SourceType");
+            if (sourceType == null) sourceType = configMap.get("SourceType");
+            if (sourceType == null) sourceType = "XML";
+            sourceType = sourceType.trim().toUpperCase();
             xmlPath = configMap.get("Metadata.XmlPath");
             sqlCePath = configMap.get("Metadata.SqlCePath");
             

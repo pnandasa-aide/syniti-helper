@@ -161,7 +161,10 @@ public class ReconcileRrn {
             tgUser = configMap.get("Target.User");
             if (tgUser == null) tgUser = configMap.get("TargetMSSQL.User");
 
-            sourceType = DbConnectionManager.getSourceType();
+            sourceType = configMap.get("Metadata.SourceType");
+            if (sourceType == null) sourceType = configMap.get("SourceType");
+            if (sourceType == null) sourceType = "";
+            sourceType = sourceType.trim().toUpperCase();
             xmlPath = configMap.get("Metadata.XmlPath");
             if (configMap.containsKey("Metadata.MssqlConnectionString")) {
                 mssqlConnStr = configMap.get("Metadata.MssqlConnectionString");
